@@ -1,0 +1,24 @@
+@startuml
+skinparam monochrome true
+skinparam shadowing false
+skinparam defaultFontName "DejaVu Sans"
+skinparam defaultFontSize 12
+skinparam ArrowColor black
+skinparam actorStyle hollow
+
+actor "Visiteur" as V
+actor "Utilisateur\n(propriétaire ou locataire)" as U
+actor "Modérateur" as M
+actor "Service d'e-mails" as E
+actor "Service de cartographie" as C
+
+rectangle "PoolLoc\nlocation de piscines\nentre particuliers" as S
+
+V "0..*" --> "1" S : consultation, inscription
+S --> "1" E : demandes d'envoi\nd'e-mails
+
+U "0..*" --> "1" S : piscines, réservations,\nmessages, signalements
+S --> "1" C : demandes d'adresses\net de distances
+
+M "1..*" --> "1" S : validation, traitement\ndes signalements
+@enduml

@@ -1,0 +1,20 @@
+@startuml
+skinparam monochrome true
+skinparam shadowing false
+skinparam defaultFontName "DejaVu Sans"
+skinparam defaultFontSize 12
+skinparam ArrowColor black
+
+hide empty description
+[*] --> Demandée : demande envoyée
+Demandée --> Acceptée : le propriétaire accepte
+Demandée --> Refusée : le propriétaire refuse
+Demandée --> Annulée : le locataire annule
+Demandée --> Expirée : pas de réponse\navant le début
+Acceptée --> Terminée : la plage horaire est passée
+Acceptée --> Annulée : annulation (≥ 2 jours avant le début,\nou ≤ 2 jours après une modification\ndes participants)
+Annulée --> [*]
+Refusée --> [*]
+Expirée --> [*]
+Terminée --> [*]
+@enduml

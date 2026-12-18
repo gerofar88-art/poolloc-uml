@@ -1,0 +1,152 @@
+﻿@startchen
+skinparam defaultFontName "DejaVu Sans"
+skinparam defaultFontSize 12
+skinparam shadowing false
+skinparam ArrowColor black
+skinparam linetype ortho
+skinparam nodesep 10
+skinparam ranksep 24
+
+entity UTILISATEUR {
+  pseudonyme <<key>>
+  email
+  statut
+}
+
+entity DOCUMENT_IDENTITE {
+  numero <<key>>
+  fichier
+}
+
+entity PROFIL {
+  ville
+  photo
+}
+
+entity LISTE_AMIS {
+  numero <<key>>
+  nom
+}
+
+entity PISCINE {
+  numero <<key>>
+  adresse
+  capaciteMax
+}
+
+entity DISPONIBILITE {
+  date
+  creneau
+}
+
+entity RESERVATION {
+  numero <<key>>
+  date
+  statut
+}
+
+entity PARTICIPANT_EXTERNE {
+  nom
+  telephone
+}
+
+entity CONVERSATION {
+  numero <<key>>
+}
+
+entity MESSAGE {
+  contenu
+  date
+}
+
+entity SIGNALEMENT {
+  numero <<key>>
+  motif
+  statut
+}
+
+entity MODERATEUR {
+  identifiant <<key>>
+}
+
+relationship JUSTIFIER {
+}
+relationship DECRIRE {
+}
+relationship POSSEDER {
+}
+relationship CONSTITUER {
+}
+relationship APPARTENIR {
+}
+relationship PROPOSER {
+}
+relationship DEMANDER {
+}
+relationship UTILISER {
+}
+relationship PARTICIPER {
+}
+relationship INCLURE {
+}
+relationship OUVRIR {
+}
+relationship CONTENIR {
+}
+relationship ECRIRE {
+}
+relationship EMETTRE {
+}
+relationship TRAITER {
+}
+relationship VALIDER {
+}
+
+UTILISATEUR -(1,1)- JUSTIFIER
+JUSTIFIER -(1,1)- DOCUMENT_IDENTITE
+
+UTILISATEUR -(1,1)- DECRIRE
+DECRIRE -(1,1)- PROFIL
+
+UTILISATEUR -(0,N)- CONSTITUER
+CONSTITUER -(1,1)- LISTE_AMIS
+
+LISTE_AMIS -(0,N)- APPARTENIR
+APPARTENIR -(0,N)- UTILISATEUR
+
+UTILISATEUR -(0,N)- POSSEDER
+POSSEDER -(1,1)- PISCINE
+
+PISCINE -(1,N)- PROPOSER
+PROPOSER -(1,1)- DISPONIBILITE
+
+UTILISATEUR -(0,N)- DEMANDER
+DEMANDER -(1,1)- RESERVATION
+
+DISPONIBILITE -(0,1)- UTILISER
+UTILISER -(1,1)- RESERVATION
+
+UTILISATEUR -(0,N)- PARTICIPER
+PARTICIPER -(0,N)- RESERVATION
+
+RESERVATION -(0,N)- INCLURE
+INCLURE -(1,N)- PARTICIPANT_EXTERNE
+
+RESERVATION -(1,1)- OUVRIR
+OUVRIR -(1,1)- CONVERSATION
+
+CONVERSATION -(0,N)- CONTENIR
+CONTENIR -(1,1)- MESSAGE
+
+UTILISATEUR -(0,N)- ECRIRE
+ECRIRE -(1,1)- MESSAGE
+
+UTILISATEUR -(0,N)- EMETTRE
+EMETTRE -(1,1)- SIGNALEMENT
+
+MODERATEUR -(0,N)- TRAITER
+TRAITER -(0,1)- SIGNALEMENT
+
+MODERATEUR -(0,N)- VALIDER
+VALIDER -(0,1)- UTILISATEUR
+@endchen

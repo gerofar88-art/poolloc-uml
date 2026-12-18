@@ -1,0 +1,24 @@
+@startuml
+skinparam monochrome true
+skinparam shadowing false
+skinparam defaultFontName "DejaVu Sans"
+skinparam defaultFontSize 12
+skinparam ArrowColor black
+skinparam actorStyle hollow
+left to right direction
+
+actor "Utilisateur" as U
+
+rectangle "PoolLoc" {
+  usecase "Gérer les participants" as UC
+  usecase "Ajouter un participant\ninscrit" as I
+  usecase "Ajouter un participant\nnon inscrit" as E
+  usecase "Gérer les listes d'amis" as L
+}
+
+U --> UC
+U --> L
+UC ..> I : <<include>>
+UC ..> E : <<include>>
+
+@enduml

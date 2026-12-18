@@ -1,0 +1,33 @@
+@startuml
+skinparam monochrome true
+skinparam shadowing false
+skinparam defaultFontName "DejaVu Sans"
+skinparam defaultFontSize 12
+skinparam ArrowColor black
+
+start
+:Afficher la liste des réservations du propriétaire;
+if (Demande en attente ?) then (oui)
+  :Afficher la demande et les boutons Accepter / Refuser;
+  switch (Clic du propriétaire)
+  case (Accepter)
+    :Enregistrer l'acceptation\net bloquer le créneau;
+  case (Refuser)
+    :Enregistrer le refus;
+  endswitch
+else (non)
+  :Afficher le détail de la réservation acceptée;
+  if (Clic sur « Annuler » ?) then (oui)
+    if (Délai respecté ?) then (oui)
+      :Enregistrer l'annulation\net libérer le créneau;
+    else (non)
+      :Afficher « annulation impossible »;
+      stop
+    endif
+  else (non)
+    stop
+  endif
+endif
+:Envoyer une notification\ndans la conversation;
+stop
+@enduml

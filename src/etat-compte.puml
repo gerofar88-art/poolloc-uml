@@ -1,0 +1,20 @@
+@startuml
+skinparam monochrome true
+skinparam shadowing false
+skinparam defaultFontName "DejaVu Sans"
+skinparam defaultFontSize 12
+skinparam ArrowColor black
+
+hide empty description
+state "En attente" as EnAttente
+state "Actif" as Actif
+state "Refusé" as Refuse
+state "Bloqué" as Bloque
+
+[*] --> EnAttente : inscription enregistrée
+EnAttente --> Actif : validation par le modérateur
+EnAttente --> Refuse : refus motivé
+Actif --> Bloque : blocage après signalement
+Refuse --> [*]
+Bloque --> [*]
+@enduml

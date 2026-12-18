@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1252" height="877" viewBox="0 0 1252 877">
+  <rect width="1252" height="877" fill="#f5f7f8"/>
+  <text x="28" y="58" font-family="DejaVu Sans" font-size="28" font-weight="700" fill="#0b6b74">PoolLoc</text>
+  <text x="980" y="58" font-family="DejaVu Sans" font-size="17" fill="#555">Inscriptions</text>
+  <text x="1110" y="58" font-family="DejaVu Sans" font-size="17" fill="#555">Déconnexion</text>
+  <line x1="0" y1="82" x2="1252" y2="82" stroke="#dfe3e6" stroke-width="2"/>
+
+  <text x="28" y="140" font-family="DejaVu Sans" font-size="28" font-weight="700" fill="#222">Signalements</text>
+  <text x="28" y="172" font-family="DejaVu Sans" font-size="17" fill="#666">3 signalements à traiter</text>
+
+  <rect x="28" y="205" width="730" height="122" rx="6" fill="#e8f1f3" stroke="#0b6b74" stroke-width="2"/>
+  <text x="48" y="238" font-family="DejaVu Sans" font-size="19" font-weight="600" fill="#222">Profil de Karim B.</text>
+  <text x="48" y="266" font-family="DejaVu Sans" font-size="16" fill="#555">Motif : propos déplacés</text>
+  <text x="48" y="292" font-family="DejaVu Sans" font-size="15" fill="#777">Signalé le 12 novembre</text>
+  <rect x="600" y="240" width="130" height="42" rx="4" fill="#0b6b74"/>
+  <text x="665" y="267" font-family="DejaVu Sans" font-size="15" fill="#ffffff" text-anchor="middle">Traiter</text>
+
+  <rect x="28" y="345" width="730" height="122" rx="6" fill="#ffffff" stroke="#dfe3e6" stroke-width="2"/>
+  <text x="48" y="378" font-family="DejaVu Sans" font-size="19" font-weight="600" fill="#222">Conversation — Les Tilleuls</text>
+  <text x="48" y="406" font-family="DejaVu Sans" font-size="16" fill="#555">Motif : message insultant</text>
+  <text x="48" y="432" font-family="DejaVu Sans" font-size="15" fill="#777">Signalé le 11 novembre</text>
+  <rect x="600" y="380" width="130" height="42" rx="4" fill="#ffffff" stroke="#0b6b74" stroke-width="2"/>
+  <text x="665" y="407" font-family="DejaVu Sans" font-size="15" fill="#0b6b74" text-anchor="middle">Traiter</text>
+
+  <rect x="28" y="485" width="730" height="122" rx="6" fill="#ffffff" stroke="#dfe3e6" stroke-width="2"/>
+  <text x="48" y="518" font-family="DejaVu Sans" font-size="19" font-weight="600" fill="#222">Profil de Louise D.</text>
+  <text x="48" y="546" font-family="DejaVu Sans" font-size="16" fill="#555">Motif : photo inappropriée</text>
+  <text x="48" y="572" font-family="DejaVu Sans" font-size="15" fill="#777">Signalé le 10 novembre</text>
+  <rect x="600" y="520" width="130" height="42" rx="4" fill="#ffffff" stroke="#0b6b74" stroke-width="2"/>
+  <text x="665" y="547" font-family="DejaVu Sans" font-size="15" fill="#0b6b74" text-anchor="middle">Traiter</text>
+
+  <rect x="790" y="205" width="434" height="560" rx="6" fill="#ffffff" stroke="#dfe3e6" stroke-width="2"/>
+  <text x="812" y="242" font-family="DejaVu Sans" font-size="22" font-weight="700" fill="#222">Dossier de Karim B.</text>
+  <text x="812" y="275" font-family="DejaVu Sans" font-size="16" fill="#555">Cible : profil</text>
+  <text x="812" y="301" font-family="DejaVu Sans" font-size="16" fill="#555">Motif : propos déplacés</text>
+  <text x="812" y="327" font-family="DejaVu Sans" font-size="16" fill="#555">Signalé le 12 novembre</text>
+
+  <text x="812" y="375" font-family="DejaVu Sans" font-size="17" font-weight="600" fill="#222">Décision</text>
+  <rect x="812" y="392" width="170" height="44" rx="4" fill="#0b6b74"/>
+  <text x="897" y="419" font-family="DejaVu Sans" font-size="15" fill="#ffffff" text-anchor="middle">Bloquer</text>
+  <rect x="996" y="392" width="196" height="44" rx="4" fill="#ffffff" stroke="#0b6b74" stroke-width="2"/>
+  <text x="1094" y="419" font-family="DejaVu Sans" font-size="15" fill="#0b6b74" text-anchor="middle">Ne pas bloquer</text>
+
+  <text x="812" y="480" font-family="DejaVu Sans" font-size="17" font-weight="600" fill="#222">Raison</text>
+  <rect x="812" y="496" width="380" height="96" rx="4" fill="#fbfcfc" stroke="#cfd6da" stroke-width="2"/>
+  <text x="826" y="522" font-family="DejaVu Sans" font-size="15" fill="#999">Raison transmise à la personne concernée…</text>
+
+  <rect x="812" y="620" width="150" height="44" rx="4" fill="#0b6b74"/>
+  <text x="887" y="647" font-family="DejaVu Sans" font-size="15" fill="#ffffff" text-anchor="middle">Confirmer</text>
+
+  <text x="812" y="708" font-family="DejaVu Sans" font-size="14" fill="#777">Une raison est obligatoire pour le blocage</text>
+  <text x="812" y="730" font-family="DejaVu Sans" font-size="14" fill="#777">comme pour le non-blocage.</text>
+</svg>

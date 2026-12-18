@@ -1,0 +1,62 @@
+﻿<svg xmlns="http://www.w3.org/2000/svg" width="760" height="560" viewBox="0 0 760 560" font-family="Segoe UI, Arial, sans-serif">
+  <rect x="0" y="0" width="760" height="560" fill="#ffffff"/>
+
+  <!-- navigation -->
+  <rect x="0" y="0" width="760" height="56" fill="#ffffff"/>
+  <line x1="0" y1="56" x2="760" y2="56" stroke="#dcdcdc"/>
+  <text x="28" y="36" font-size="20" font-weight="600" fill="#1f6f8b">PoolLoc</text>
+  <text x="636" y="34" font-size="13" fill="#555555" text-anchor="end">Mes réservations</text>
+  <text x="732" y="34" font-size="13" fill="#555555" text-anchor="end">Déconnexion</text>
+
+  <text x="28" y="98" font-size="20" font-weight="600" fill="#222222">Rechercher une piscine</text>
+
+  <!-- barre de recherche -->
+  <rect x="28" y="116" width="704" height="72" rx="4" fill="#f7f7f7" stroke="#dcdcdc"/>
+  <text x="44" y="140" font-size="12" fill="#555555">Lieu</text>
+  <rect x="44" y="148" width="200" height="30" rx="3" fill="#ffffff" stroke="#c8c8c8"/>
+  <text x="54" y="168" font-size="12" fill="#9a9a9a">Ville ou code postal</text>
+
+  <text x="264" y="140" font-size="12" fill="#555555">Date</text>
+  <rect x="264" y="148" width="130" height="30" rx="3" fill="#ffffff" stroke="#c8c8c8"/>
+  <text x="274" y="168" font-size="12" fill="#9a9a9a">jj/mm/aaaa</text>
+
+  <text x="414" y="140" font-size="12" fill="#555555">Créneau</text>
+  <rect x="414" y="148" width="150" height="30" rx="3" fill="#ffffff" stroke="#c8c8c8"/>
+  <text x="424" y="168" font-size="12" fill="#444444">Matin (8 h - 12 h)</text>
+  <text x="552" y="168" font-size="10" fill="#666666">▼</text>
+
+  <rect x="590" y="148" width="126" height="30" rx="3" fill="#1f6f8b"/>
+  <text x="653" y="168" font-size="12" fill="#ffffff" text-anchor="middle">Rechercher</text>
+
+  <text x="28" y="228" font-size="13" fill="#555555">3 piscines disponibles le samedi 6 juin, créneau du matin</text>
+
+  <!-- résultats -->
+  <rect x="28" y="244" width="220" height="196" rx="4" fill="#ffffff" stroke="#dcdcdc"/>
+  <rect x="28" y="244" width="220" height="104" fill="#e9eef0"/>
+  <circle cx="138" cy="286" r="26" fill="#cfd9dd"/>
+  <text x="138" y="334" font-size="11" fill="#6f7f85" text-anchor="middle">photo de la piscine</text>
+  <text x="44" y="372" font-size="14" font-weight="600" fill="#222222">Les Tilleuls</text>
+  <text x="44" y="392" font-size="12" fill="#666666">2,4 km · 12 personnes max</text>
+  <rect x="44" y="404" width="90" height="26" rx="3" fill="#ffffff" stroke="#1f6f8b"/>
+  <text x="89" y="421" font-size="12" fill="#1f6f8b" text-anchor="middle">Voir</text>
+
+  <rect x="268" y="244" width="220" height="196" rx="4" fill="#ffffff" stroke="#dcdcdc"/>
+  <rect x="268" y="244" width="220" height="104" fill="#e9eef0"/>
+  <circle cx="378" cy="286" r="26" fill="#cfd9dd"/>
+  <text x="378" y="334" font-size="11" fill="#6f7f85" text-anchor="middle">photo de la piscine</text>
+  <text x="284" y="372" font-size="14" font-weight="600" fill="#222222">Le Clos Fleuri</text>
+  <text x="284" y="392" font-size="12" fill="#666666">4,1 km · 8 personnes max</text>
+  <rect x="284" y="404" width="90" height="26" rx="3" fill="#ffffff" stroke="#1f6f8b"/>
+  <text x="329" y="421" font-size="12" fill="#1f6f8b" text-anchor="middle">Voir</text>
+
+  <rect x="508" y="244" width="224" height="196" rx="4" fill="#ffffff" stroke="#dcdcdc"/>
+  <rect x="508" y="244" width="224" height="104" fill="#e9eef0"/>
+  <circle cx="620" cy="286" r="26" fill="#cfd9dd"/>
+  <text x="620" y="334" font-size="11" fill="#6f7f85" text-anchor="middle">photo de la piscine</text>
+  <text x="524" y="372" font-size="14" font-weight="600" fill="#222222">Bassin des Halles</text>
+  <text x="524" y="392" font-size="12" fill="#666666">5,0 km · 20 personnes max</text>
+  <rect x="524" y="404" width="90" height="26" rx="3" fill="#ffffff" stroke="#1f6f8b"/>
+  <text x="569" y="421" font-size="12" fill="#1f6f8b" text-anchor="middle">Voir</text>
+
+  <text x="28" y="480" font-size="12" fill="#8a8a8a">Les distances sont calculées à partir du lieu saisi, avec le service de cartographie.</text>
+</svg>

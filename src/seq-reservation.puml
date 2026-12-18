@@ -1,0 +1,28 @@
+@startuml
+skinparam monochrome true
+skinparam shadowing false
+skinparam defaultFontName "DejaVu Sans"
+skinparam defaultFontSize 12
+skinparam ArrowColor black
+autonumber
+
+actor "Utilisateur (locataire)" as L
+participant "Application" as A
+participant "Service de cartographie" as C
+
+L -> A : Saisir un lieu, une date et un créneau
+A -> C : Demander les adresses et les distances
+C --> A : Retourner les distances
+A --> L : Afficher les piscines proches et disponibles
+L -> A : Choisir une piscine et demander une réservation
+A --> L : Afficher le formulaire\n(date, créneau, participants)
+L -> A : Ajouter les participants et valider
+A -> A : Vérifier la disponibilité, la capacité\net l'âge des participants
+alt Demande valide
+  A -> A : Créer la réservation « Demandée »
+  A -> A : Ouvrir la conversation\net notifier le propriétaire
+  A --> L : Afficher la confirmation
+else Créneau pris, capacité dépassée\nou participant mineur
+  A --> L : Afficher le message d'erreur
+end
+@enduml

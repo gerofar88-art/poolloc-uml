@@ -1,0 +1,37 @@
+@startuml
+skinparam monochrome true
+skinparam shadowing false
+skinparam defaultFontName "DejaVu Sans"
+skinparam defaultFontSize 12
+skinparam ArrowColor black
+skinparam classAttributeIconSize 0
+hide circle
+hide empty members
+
+class Utilisateur {
+  pseudonyme : chaîne
+  email : chaîne
+  statut : StatutCompte
+}
+
+class Moderateur {
+  identifiant : chaîne
+  email : chaîne
+  nom : chaîne
+}
+
+class Signalement {
+  numero : entier
+  cible : chaîne
+  motif : texte
+  statut : StatutSignalement
+  decision : DecisionModeration
+  raison : texte
+  dateDecision : date
+}
+
+Utilisateur "1" -- "0..*" Signalement : émet
+Moderateur "1" -- "0..*" Signalement : traite
+Moderateur "0..*" -- "0..1" Utilisateur : valide
+
+@enduml

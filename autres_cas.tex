@@ -1,0 +1,586 @@
+% Fiches complémentaires : un cas par sous-section, mêmes rubriques que les fiches principales.
+\subsubsection{Consulter la page d'accueil}
+
+\casTable{%
+Titre & Consulter la page d'accueil\\
+\hline
+Résumé & Permet à toute personne de découvrir le service, les piscines proposées et d'accéder
+à l'inscription ou à la connexion.\\
+\hline
+Acteurs & Visiteur\\
+\hline
+Auteur & Équipe PoolLoc\\
+\hline
+Date de création & 20/10/2026\\
+\hline
+Dernière mise à jour & 05/12/2026\\
+\hline
+\rowcolor{headgrey}\multicolumn{2}{|c|}{\textbf{Besoins en IHM}}\\
+\hline
+Matériel nécessaire & Écran tactile ou non (téléphone, ordinateur), clavier.\\
+\hline
+Description de l'interface & Page d'accueil avec présentation du service, formulaire de
+recherche rapide, liste des piscines publiques et liens « S'inscrire » / « Connexion ».\\
+\hline
+\rowcolor{headgrey}\multicolumn{2}{|c|}{\textbf{Contraintes non fonctionnelles}}\\
+\hline
+Performance et disponibilité & Page affichée en moins de 2 secondes ; disponibilité 24 h sur
+24 et 7 jours sur 7.\\
+\hline
+Accessibilité & Interface responsive, contrastes suffisants, navigation possible au clavier.\\
+\hline
+\rowcolor{headgrey}\multicolumn{2}{|c|}{\textbf{Contraintes fonctionnelles}}\\
+\hline
+Règles métier & La page est accessible sans authentification ; seules les piscines publiées
+sont affichées.\\
+\hline
+\rowcolor{headgrey}\multicolumn{2}{|c|}{\textbf{Description des scénarios}}\\
+\hline
+Scénario principal & 1. Le visiteur ouvre l'adresse de l'application.\newline
+2. Le système affiche la présentation, la recherche et les piscines publiques.\newline
+3. Le visiteur consulte une piscine ou utilise la recherche.\newline
+4. Le système affiche le détail ou les résultats.\\
+\hline
+Scénarios alternatifs & \textbf{Aucune piscine publiée.} 1. Le système affiche un message
+d'accueil sans résultat. 2. Le visiteur peut s'inscrire ou se connecter.\newline
+\textbf{Recherche sans résultat.} 1. Le système affiche « aucune piscine disponible ». 2. Le
+visiteur modifie ses critères.\\
+\hline
+}
+
+\subsubsection{S'authentifier}
+
+\casTable{%
+Titre & S'authentifier\\
+\hline
+Résumé & Permet à un utilisateur inscrit d'ouvrir une session pour accéder aux
+fonctionnalités de l'application.\\
+\hline
+Acteurs & Visiteur\\
+\hline
+Auteur & Équipe PoolLoc\\
+\hline
+Date de création & 25/10/2026\\
+\hline
+Dernière mise à jour & 06/12/2026\\
+\hline
+\rowcolor{headgrey}\multicolumn{2}{|c|}{\textbf{Besoins en IHM}}\\
+\hline
+Matériel nécessaire & Écran tactile ou non (téléphone, ordinateur), clavier.\\
+\hline
+Description de l'interface & Formulaire avec identifiant et mot de passe, bouton
+« Se connecter » et lien « Mot de passe oublié ».\\
+\hline
+\rowcolor{headgrey}\multicolumn{2}{|c|}{\textbf{Contraintes non fonctionnelles}}\\
+\hline
+Performance et disponibilité & Vérification en moins de 2 secondes ; disponibilité 24 h sur
+24 et 7 jours sur 7.\\
+\hline
+Sécurité & Mot de passe chiffré ; blocage temporaire après cinq échecs consécutifs.\\
+\hline
+\rowcolor{headgrey}\multicolumn{2}{|c|}{\textbf{Contraintes fonctionnelles}}\\
+\hline
+Règles métier & Seul un compte au statut « Actif » peut ouvrir une session ; un compte en
+attente ou refusé en est empêché.\\
+\hline
+\rowcolor{headgrey}\multicolumn{2}{|c|}{\textbf{Description des scénarios}}\\
+\hline
+Scénario principal & 1. Le visiteur saisit son identifiant et son mot de passe.\newline
+2. Le système vérifie les informations et le statut du compte.\newline
+3. Le système ouvre la session et redirige vers l'accueil.\\
+\hline
+Scénarios alternatifs & \textbf{Identifiants incorrects.} 1. Le système affiche un message
+d'erreur. 2. Le visiteur corrige. 3. Retour à l'étape 1.\newline
+\textbf{Compte non actif.} 1. Le système affiche le statut du compte. 2. Il propose d'attendre
+la validation ou de contacter la modération.\\
+\hline
+}
+
+\subsubsection{Réinitialiser le mot de passe}
+
+\casTable{%
+Titre & Réinitialiser le mot de passe\\
+\hline
+Résumé & Permet à un utilisateur ayant oublié son mot de passe de recevoir un lien de
+réinitialisation et d'en choisir un nouveau.\\
+\hline
+Acteurs & Visiteur\\
+\hline
+Auteur & Équipe PoolLoc\\
+\hline
+Date de création & 26/10/2026\\
+\hline
+Dernière mise à jour & 07/12/2026\\
+\hline
+\rowcolor{headgrey}\multicolumn{2}{|c|}{\textbf{Besoins en IHM}}\\
+\hline
+Matériel nécessaire & Écran tactile ou non (téléphone, ordinateur), clavier.\\
+\hline
+Description de l'interface & Formulaire de demande (adresse e-mail), puis page de choix d'un
+nouveau mot de passe avec confirmation.\\
+\hline
+\rowcolor{headgrey}\multicolumn{2}{|c|}{\textbf{Contraintes non fonctionnelles}}\\
+\hline
+Performance et disponibilité & Envoi du lien en moins de 3 secondes ; disponibilité 24 h sur
+24 et 7 jours sur 7.\\
+\hline
+Sécurité & Lien valable une heure et à usage unique ; nouveau mot de passe chiffré.\\
+\hline
+\rowcolor{headgrey}\multicolumn{2}{|c|}{\textbf{Contraintes fonctionnelles}}\\
+\hline
+Règles métier & Le lien n'est envoyé que si l'adresse correspond à un compte ; le message
+affiché reste générique pour ne pas révéler l'existence du compte.\\
+\hline
+\rowcolor{headgrey}\multicolumn{2}{|c|}{\textbf{Description des scénarios}}\\
+\hline
+Scénario principal & 1. Le visiteur clique sur « Mot de passe oublié ».\newline
+2. Il saisit son adresse e-mail.\newline
+3. Le système envoie un lien de réinitialisation.\newline
+4. Le visiteur ouvre le lien, saisit et confirme le nouveau mot de passe.\newline
+5. Le système enregistre le mot de passe et affiche la confirmation.\\
+\hline
+Scénarios alternatifs & \textbf{Adresse inconnue.} 1. Le système affiche le même message
+générique. 2. Aucun lien n'est envoyé.\newline
+\textbf{Lien expiré.} 1. Le système affiche « lien expiré ». 2. Le visiteur refait la demande.\\
+\hline
+}
+
+\subsubsection{Gérer son profil}
+
+\casTable{%
+Titre & Gérer son profil\\
+\hline
+Résumé & Permet à l'utilisateur de renseigner et modifier ses informations personnelles et sa
+photo de profil.\\
+\hline
+Acteurs & Utilisateur\\
+\hline
+Auteur & Équipe PoolLoc\\
+\hline
+Date de création & 28/10/2026\\
+\hline
+Dernière mise à jour & 06/12/2026\\
+\hline
+\rowcolor{headgrey}\multicolumn{2}{|c|}{\textbf{Besoins en IHM}}\\
+\hline
+Matériel nécessaire & Écran tactile ou non (téléphone, ordinateur), clavier, appareil photo ou
+fichier image.\\
+\hline
+Description de l'interface & Formulaire avec âge, genre, ville, texte de présentation et zone
+de photo ; boutons « Enregistrer » et « Annuler ».\\
+\hline
+\rowcolor{headgrey}\multicolumn{2}{|c|}{\textbf{Contraintes non fonctionnelles}}\\
+\hline
+Performance et disponibilité & Enregistrement en moins de 2 secondes ; disponibilité 24 h sur
+24 et 7 jours sur 7.\\
+\hline
+Accessibilité & Interface responsive, contrastes suffisants, navigation possible au clavier.\\
+\hline
+\rowcolor{headgrey}\multicolumn{2}{|c|}{\textbf{Contraintes fonctionnelles}}\\
+\hline
+Règles métier & Les champs restent facultatifs ; la photo doit être au format accepté et sa
+taille limitée ; le profil public ne montre jamais le document d'identité.\\
+\hline
+\rowcolor{headgrey}\multicolumn{2}{|c|}{\textbf{Description des scénarios}}\\
+\hline
+Scénario principal & 1. L'utilisateur ouvre son profil.\newline
+2. Le système affiche les informations actuelles.\newline
+3. L'utilisateur modifie les champs ou la photo.\newline
+4. Le système valide les formats et enregistre.\newline
+5. Le système affiche la confirmation.\\
+\hline
+Scénarios alternatifs & \textbf{Photo invalide.} 1. Le système affiche le format attendu. 2.
+L'utilisateur choisit un autre fichier. 3. Retour à l'étape 4.\newline
+\textbf{Champ trop long.} 1. Le système signale la limite. 2. L'utilisateur raccourcit.\\
+\hline
+}
+
+\subsubsection{Gérer ses piscines}
+
+\casTable{%
+Titre & Gérer ses piscines\\
+\hline
+Résumé & Permet au propriétaire d'ajouter une piscine et de configurer ses photos, son
+adresse, sa description, ses conditions, sa capacité et ses équipements.\\
+\hline
+Acteurs & Utilisateur (propriétaire)\\
+\hline
+Auteur & Équipe PoolLoc\\
+\hline
+Date de création & 30/10/2026\\
+\hline
+Dernière mise à jour & 05/12/2026\\
+\hline
+\rowcolor{headgrey}\multicolumn{2}{|c|}{\textbf{Besoins en IHM}}\\
+\hline
+Matériel nécessaire & Écran tactile ou non (téléphone, ordinateur), clavier, appareil photo ou
+fichier image.\\
+\hline
+Description de l'interface & Liste « Mes piscines » et formulaire avec photo, adresse,
+description, conditions, capacité maximale et équipements.\\
+\hline
+\rowcolor{headgrey}\multicolumn{2}{|c|}{\textbf{Contraintes non fonctionnelles}}\\
+\hline
+Performance et disponibilité & Enregistrement en moins de 2 secondes ; disponibilité 24 h sur
+24 et 7 jours sur 7.\\
+\hline
+Accessibilité & Interface responsive, contrastes suffisants, navigation possible au clavier.\\
+\hline
+\rowcolor{headgrey}\multicolumn{2}{|c|}{\textbf{Contraintes fonctionnelles}}\\
+\hline
+Règles métier & Une piscine appartient à un seul utilisateur ; la capacité maximale est un
+entier strictement positif ; une piscine ne peut être publiée sans adresse ni capacité.\\
+\hline
+\rowcolor{headgrey}\multicolumn{2}{|c|}{\textbf{Description des scénarios}}\\
+\hline
+Scénario principal & 1. Le propriétaire ouvre « Mes piscines ».\newline
+2. Le système affiche ses piscines.\newline
+3. Il clique sur « Ajouter une piscine » et remplit le formulaire.\newline
+4. Le système valide et enregistre la piscine.\newline
+5. La piscine apparaît dans la liste.\\
+\hline
+Scénarios alternatifs & \textbf{Champs obligatoires manquants.} 1. Le système les signale. 2.
+Le propriétaire complète. 3. Retour à l'étape 4.\newline
+\textbf{Photo refusée.} 1. Le système affiche le format attendu. 2. Le propriétaire choisit une
+autre image.\\
+\hline
+}
+
+\subsubsection{Gérer les disponibilités}
+
+\casTable{%
+Titre & Gérer les disponibilités\\
+\hline
+Résumé & Permet au propriétaire d'ouvrir des créneaux (matin, midi, après-midi, soir) pour
+chacune de ses piscines.\\
+\hline
+Acteurs & Utilisateur (propriétaire)\\
+\hline
+Auteur & Équipe PoolLoc\\
+\hline
+Date de création & 31/10/2026\\
+\hline
+Dernière mise à jour & 06/12/2026\\
+\hline
+\rowcolor{headgrey}\multicolumn{2}{|c|}{\textbf{Besoins en IHM}}\\
+\hline
+Matériel nécessaire & Écran tactile ou non (téléphone, ordinateur), clavier.\\
+\hline
+Description de l'interface & Calendrier par piscine et sélection des créneaux matin, midi,
+après-midi et soir ; bouton « Enregistrer ».\\
+\hline
+\rowcolor{headgrey}\multicolumn{2}{|c|}{\textbf{Contraintes non fonctionnelles}}\\
+\hline
+Performance et disponibilité & Enregistrement en moins de 2 secondes ; disponibilité 24 h sur
+24 et 7 jours sur 7.\\
+\hline
+\rowcolor{headgrey}\multicolumn{2}{|c|}{\textbf{Contraintes fonctionnelles}}\\
+\hline
+Règles métier & Un même créneau ne peut pas être ouvert deux fois ; un créneau déjà réservé ne
+peut pas être supprimé ; les créneaux passés ne sont plus modifiables.\\
+\hline
+\rowcolor{headgrey}\multicolumn{2}{|c|}{\textbf{Description des scénarios}}\\
+\hline
+Scénario principal & 1. Le propriétaire choisit une piscine.\newline
+2. Le système affiche le calendrier et les créneaux existants.\newline
+3. Le propriétaire sélectionne des dates et des créneaux.\newline
+4. Le système vérifie les doublons et enregistre.\newline
+5. Le système affiche les disponibilités à jour.\\
+\hline
+Scénarios alternatifs & \textbf{Doublon.} 1. Le système signale le créneau déjà ouvert. 2. Le
+propriétaire le retire de la sélection.\newline
+\textbf{Créneau réservé.} 1. Le système refuse la suppression. 2. Il indique la réservation
+concernée.\\
+\hline
+}
+
+\subsubsection{Rechercher une piscine}
+
+\casTable{%
+Titre & Rechercher une piscine\\
+\hline
+Résumé & Permet à l'utilisateur de trouver les piscines proches d'un lieu, disponibles à une
+date et à un créneau donnés.\\
+\hline
+Acteurs & Utilisateur\\
+\hline
+Auteur & Équipe PoolLoc\\
+\hline
+Date de création & 01/11/2026\\
+\hline
+Dernière mise à jour & 07/12/2026\\
+\hline
+\rowcolor{headgrey}\multicolumn{2}{|c|}{\textbf{Besoins en IHM}}\\
+\hline
+Matériel nécessaire & Écran tactile ou non (téléphone, ordinateur), clavier.\\
+\hline
+Description de l'interface & Formulaire lieu, date, créneau ; liste des résultats avec
+distance, capacité et bouton « Voir ».\\
+\hline
+\rowcolor{headgrey}\multicolumn{2}{|c|}{\textbf{Contraintes non fonctionnelles}}\\
+\hline
+Performance et disponibilité & Résultats affichés en moins de 2 secondes ; disponibilité 24 h
+sur 24 et 7 jours sur 7.\\
+\hline
+\rowcolor{headgrey}\multicolumn{2}{|c|}{\textbf{Contraintes fonctionnelles}}\\
+\hline
+Règles métier & Seules les piscines disponibles à la date et au créneau sont proposées ; les
+résultats sont triés par distance croissante.\\
+\hline
+\rowcolor{headgrey}\multicolumn{2}{|c|}{\textbf{Description des scénarios}}\\
+\hline
+Scénario principal & 1. L'utilisateur saisit un lieu, une date et un créneau.\newline
+2. Le système demande les distances au service de cartographie.\newline
+3. Le système affiche la liste des piscines disponibles.\newline
+4. L'utilisateur consulte une piscine.\\
+\hline
+Scénarios alternatifs & \textbf{Aucun résultat.} 1. Le système affiche « aucune piscine
+disponible ». 2. L'utilisateur modifie les critères.\newline
+\textbf{Cartographie indisponible.} 1. Le système affiche les résultats sans distance. 2. Il
+signale l'indisponibilité du service.\\
+\hline
+}
+
+\subsubsection{Gérer ses réservations}
+
+\casTable{%
+Titre & Gérer ses réservations\\
+\hline
+Résumé & Permet à l'utilisateur de retrouver ses réservations passées et en cours, comme
+locataire et comme propriétaire, avec un lien vers la piscine.\\
+\hline
+Acteurs & Utilisateur\\
+\hline
+Auteur & Équipe PoolLoc\\
+\hline
+Date de création & 02/11/2026\\
+\hline
+Dernière mise à jour & 05/12/2026\\
+\hline
+\rowcolor{headgrey}\multicolumn{2}{|c|}{\textbf{Besoins en IHM}}\\
+\hline
+Matériel nécessaire & Écran tactile ou non (téléphone, ordinateur), clavier.\\
+\hline
+Description de l'interface & Liste des réservations avec date, créneau, piscine, statut et
+lien vers la piscine ; filtres « passées » et « en cours ».\\
+\hline
+\rowcolor{headgrey}\multicolumn{2}{|c|}{\textbf{Contraintes non fonctionnelles}}\\
+\hline
+Performance et disponibilité & Affichage en moins de 2 secondes ; disponibilité 24 h sur 24
+et 7 jours sur 7.\\
+\hline
+Confidentialité & Chaque utilisateur ne voit que les réservations où il est demandeur ou
+propriétaire.\\
+\hline
+\rowcolor{headgrey}\multicolumn{2}{|c|}{\textbf{Contraintes fonctionnelles}}\\
+\hline
+Règles métier & Les actions affichées dépendent du rôle : le locataire annule, le propriétaire
+accepte, refuse ou annule ; un lien vers la piscine est toujours proposé.\\
+\hline
+\rowcolor{headgrey}\multicolumn{2}{|c|}{\textbf{Description des scénarios}}\\
+\hline
+Scénario principal & 1. L'utilisateur ouvre « Mes réservations ».\newline
+2. Le système affiche les réservations des deux rôles.\newline
+3. L'utilisateur sélectionne une réservation.\newline
+4. Le système affiche le détail, le lien vers la piscine et les actions possibles.\\
+\hline
+Scénarios alternatifs & \textbf{Aucune réservation.} 1. Le système affiche un message. 2. Il
+propose de rechercher une piscine.\newline
+\textbf{Réservation expirée.} 1. Le système l'affiche avec le statut « Expirée ». 2. Aucune
+action n'est proposée.\\
+\hline
+}
+
+\subsubsection{Annuler une réservation}
+
+\casTable{%
+Titre & Annuler une réservation\\
+\hline
+Résumé & Permet au locataire ou au propriétaire d'annuler une réservation dans les délais
+prévus.\\
+\hline
+Acteurs & Utilisateur (locataire ou propriétaire)\\
+\hline
+Auteur & Équipe PoolLoc\\
+\hline
+Date de création & 03/11/2026\\
+\hline
+Dernière mise à jour & 06/12/2026\\
+\hline
+\rowcolor{headgrey}\multicolumn{2}{|c|}{\textbf{Besoins en IHM}}\\
+\hline
+Matériel nécessaire & Écran tactile ou non (téléphone, ordinateur), clavier.\\
+\hline
+Description de l'interface & Bouton « Annuler » sur la réservation, fenêtre de confirmation
+avec motif facultatif et rappel du délai.\\
+\hline
+\rowcolor{headgrey}\multicolumn{2}{|c|}{\textbf{Contraintes non fonctionnelles}}\\
+\hline
+Performance et disponibilité & Annulation prise en compte en moins de 2 secondes ;
+disponibilité 24 h sur 24 et 7 jours sur 7.\\
+\hline
+Fiabilité & Le délai est vérifié côté serveur ; une réservation ne peut pas être annulée deux
+fois.\\
+\hline
+\rowcolor{headgrey}\multicolumn{2}{|c|}{\textbf{Contraintes fonctionnelles}}\\
+\hline
+Règles métier & Une demande non acceptée peut être annulée librement ; une réservation
+acceptée peut être annulée jusqu'à 2 jours avant son début ; le propriétaire peut aussi
+annuler jusqu'à 2 jours après une modification des participants.\\
+\hline
+\rowcolor{headgrey}\multicolumn{2}{|c|}{\textbf{Description des scénarios}}\\
+\hline
+Scénario principal & 1. L'utilisateur ouvre la réservation et clique sur « Annuler ».\newline
+2. Le système vérifie le statut et le délai.\newline
+3. L'utilisateur confirme et saisit un motif facultatif.\newline
+4. Le système enregistre l'annulation, libère le créneau et notifie les participants.\\
+\hline
+Scénarios alternatifs & \textbf{Délai dépassé.} 1. Le système affiche « annulation
+impossible ». 2. L'utilisateur ferme la fenêtre.\newline
+\textbf{Déjà annulée.} 1. Le système affiche le statut. 2. Aucune action n'est proposée.\\
+\hline
+}
+
+\subsubsection{Signaler un profil ou une conversation}
+
+\casTable{%
+Titre & Signaler un profil ou une conversation\\
+\hline
+Résumé & Permet à l'utilisateur de signaler un contenu inadéquat au modérateur.\\
+\hline
+Acteurs & Utilisateur\\
+\hline
+Auteur & Équipe PoolLoc\\
+\hline
+Date de création & 04/11/2026\\
+\hline
+Dernière mise à jour & 07/12/2026\\
+\hline
+\rowcolor{headgrey}\multicolumn{2}{|c|}{\textbf{Besoins en IHM}}\\
+\hline
+Matériel nécessaire & Écran tactile ou non (téléphone, ordinateur), clavier.\\
+\hline
+Description de l'interface & Bouton « Signaler » sur un profil ou une conversation, choix de
+la cible et zone de motif.\\
+\hline
+\rowcolor{headgrey}\multicolumn{2}{|c|}{\textbf{Contraintes non fonctionnelles}}\\
+\hline
+Performance et disponibilité & Signalement enregistré en moins de 2 secondes ; disponibilité
+24 h sur 24 et 7 jours sur 7.\\
+\hline
+Traçabilité & Chaque signalement conserve la cible, le motif, l'auteur et la date.\\
+\hline
+\rowcolor{headgrey}\multicolumn{2}{|c|}{\textbf{Contraintes fonctionnelles}}\\
+\hline
+Règles métier & Un utilisateur ne peut signaler qu'une fois la même cible ; le signalement
+est transmis au modérateur sans être visible de la personne visée.\\
+\hline
+\rowcolor{headgrey}\multicolumn{2}{|c|}{\textbf{Description des scénarios}}\\
+\hline
+Scénario principal & 1. L'utilisateur clique sur « Signaler ».\newline
+2. Il choisit la cible et saisit un motif.\newline
+3. Le système crée le signalement et affiche la confirmation.\\
+\hline
+Scénarios alternatifs & \textbf{Signalement en doublon.} 1. Le système affiche « déjà
+signalé ». 2. Aucun nouveau signalement n'est créé.\newline
+\textbf{Contenu supprimé.} 1. Le système affiche un message. 2. Le signalement est classé sans
+suite.\\
+\hline
+}
+
+\subsubsection{Signaler un problème de réservation}
+
+\casTable{%
+Titre & Signaler un problème de réservation\\
+\hline
+Résumé & Permet à l'utilisateur de signaler un problème lié à une réservation pour qu'un
+modérateur intervienne.\\
+\hline
+Acteurs & Utilisateur\\
+\hline
+Auteur & Équipe PoolLoc\\
+\hline
+Date de création & 05/11/2026\\
+\hline
+Dernière mise à jour & 05/12/2026\\
+\hline
+\rowcolor{headgrey}\multicolumn{2}{|c|}{\textbf{Besoins en IHM}}\\
+\hline
+Matériel nécessaire & Écran tactile ou non (téléphone, ordinateur), clavier.\\
+\hline
+Description de l'interface & Bouton « Signaler un problème » depuis une réservation, avec
+description du problème et confirmation.\\
+\hline
+\rowcolor{headgrey}\multicolumn{2}{|c|}{\textbf{Contraintes non fonctionnelles}}\\
+\hline
+Performance et disponibilité & Signalement enregistré en moins de 2 secondes ; disponibilité
+24 h sur 24 et 7 jours sur 7.\\
+\hline
+Traçabilité & Le signalement est lié à la réservation, à son auteur et à la date.\\
+\hline
+\rowcolor{headgrey}\multicolumn{2}{|c|}{\textbf{Contraintes fonctionnelles}}\\
+\hline
+Règles métier & L'utilisateur doit être demandeur ou propriétaire de la réservation ; le
+signalement est transmis au modérateur.\\
+\hline
+\rowcolor{headgrey}\multicolumn{2}{|c|}{\textbf{Description des scénarios}}\\
+\hline
+Scénario principal & 1. L'utilisateur ouvre la réservation et clique sur « Signaler un
+problème ».\newline
+2. Il décrit le problème.\newline
+3. Le système crée le signalement lié à la réservation et affiche la confirmation.\\
+\hline
+Scénarios alternatifs & \textbf{Réservation inexistante.} 1. Le système affiche un message. 2.
+Aucun signalement n'est créé.\newline
+\textbf{Description vide.} 1. Le système demande une description. 2. L'utilisateur la saisit.\\
+\hline
+}
+
+\subsubsection{Traiter un problème de réservation}
+
+\casTable{%
+Titre & Traiter un problème de réservation\\
+\hline
+Résumé & Permet au modérateur de consulter un problème de réservation, de décider de
+maintenir ou d'annuler la réservation et de motiver sa décision.\\
+\hline
+Acteurs & Modérateur\\
+\hline
+Auteur & Équipe PoolLoc\\
+\hline
+Date de création & 06/11/2026\\
+\hline
+Dernière mise à jour & 06/12/2026\\
+\hline
+\rowcolor{headgrey}\multicolumn{2}{|c|}{\textbf{Besoins en IHM}}\\
+\hline
+Matériel nécessaire & Écran tactile ou non (téléphone, ordinateur), clavier.\\
+\hline
+Description de l'interface & Liste des problèmes signalés, dossier de la réservation,
+boutons « Maintenir » et « Annuler », zone de raison obligatoire.\\
+\hline
+\rowcolor{headgrey}\multicolumn{2}{|c|}{\textbf{Contraintes non fonctionnelles}}\\
+\hline
+Performance et disponibilité & Décision enregistrée en moins de 2 secondes ; disponibilité
+24 h sur 24 et 7 jours sur 7.\\
+\hline
+Traçabilité & Chaque décision conserve la date, le modérateur, la réservation et la raison.\\
+\hline
+\rowcolor{headgrey}\multicolumn{2}{|c|}{\textbf{Contraintes fonctionnelles}}\\
+\hline
+Règles métier & La décision est définitive ; une raison est obligatoire ; l'annulation libère
+le créneau et notifie les deux parties.\\
+\hline
+\rowcolor{headgrey}\multicolumn{2}{|c|}{\textbf{Description des scénarios}}\\
+\hline
+Scénario principal & 1. Le modérateur ouvre la liste des problèmes de réservation.\newline
+2. Il sélectionne un dossier et consulte la réservation et le motif.\newline
+3. Il choisit « Annuler » et saisit la raison.\newline
+4. Le système annule la réservation, libère le créneau et notifie les parties.\\
+\hline
+Scénarios alternatifs & \textbf{Maintien.} 1. Le modérateur choisit « Maintenir ». 2. Il saisit
+la raison. 3. Le système notifie le signaleur et conserve la réservation.\newline
+\textbf{Dossier incomplet.} 1. Le système signale les informations manquantes. 2. Le modérateur
+demande un complément.\\
+\hline
+}

@@ -1,0 +1,22 @@
+@startuml
+skinparam monochrome true
+skinparam shadowing false
+skinparam defaultFontName "DejaVu Sans"
+skinparam defaultFontSize 12
+skinparam ArrowColor black
+skinparam actorStyle hollow
+left to right direction
+
+actor "Visiteur" as V
+actor "Service d'e-mails" as E <<secondaire>>
+
+rectangle "PoolLoc" {
+  usecase "S'inscrire" as UC
+  usecase "Transmettre un document\nd'identité" as D
+}
+
+V --> UC
+UC ..> D : <<include>>
+UC --> E : e-mail de confirmation
+
+@enduml

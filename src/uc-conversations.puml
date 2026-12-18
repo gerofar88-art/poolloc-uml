@@ -1,0 +1,26 @@
+@startuml
+skinparam monochrome true
+skinparam shadowing false
+skinparam defaultFontName "DejaVu Sans"
+skinparam defaultFontSize 12
+skinparam ArrowColor black
+skinparam actorStyle hollow
+left to right direction
+
+actor "Utilisateur" as U
+
+rectangle "PoolLoc" {
+  usecase "Consulter les\nconversations" as UC
+  usecase "Lire les messages" as R
+  usecase "Envoyer un message" as S
+  usecase "Bloquer une\nconversation" as B
+  usecase "Signaler une\nconversation" as G
+}
+
+U --> UC
+U --> S
+U --> B
+U --> G
+UC ..> R : <<include>>
+
+@enduml

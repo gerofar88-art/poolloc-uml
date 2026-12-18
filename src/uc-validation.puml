@@ -1,0 +1,20 @@
+@startuml
+skinparam monochrome true
+skinparam shadowing false
+skinparam defaultFontName "DejaVu Sans"
+skinparam defaultFontSize 12
+skinparam ArrowColor black
+skinparam actorStyle hollow
+left to right direction
+
+actor "Modérateur" as M
+actor "Service d'e-mails" as E <<secondaire>>
+
+rectangle "PoolLoc" {
+  usecase "Valider ou refuser\nune inscription" as UC
+}
+
+M --> UC
+UC --> E : e-mail de décision
+
+@enduml

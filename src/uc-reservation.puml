@@ -1,0 +1,24 @@
+@startuml
+skinparam monochrome true
+skinparam shadowing false
+skinparam defaultFontName "DejaVu Sans"
+skinparam defaultFontSize 12
+skinparam ArrowColor black
+skinparam actorStyle hollow
+left to right direction
+
+actor "Utilisateur (locataire)" as L
+actor "Service de cartographie" as C <<secondaire>>
+
+rectangle "PoolLoc" {
+  usecase "Demander une réservation" as UC
+  usecase "Rechercher une piscine" as R
+  usecase "Gérer les participants" as G
+}
+
+L --> UC
+UC ..> R : <<include>>
+UC ..> G : <<include>>
+UC --> C : adresses et distances
+
+@enduml

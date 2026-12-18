@@ -1,0 +1,24 @@
+@startuml
+skinparam monochrome true
+skinparam shadowing false
+skinparam defaultFontName "DejaVu Sans"
+skinparam defaultFontSize 12
+skinparam ArrowColor black
+autonumber
+
+actor "Modérateur" as M
+participant "Application" as A
+participant "Service d'e-mails" as E
+
+M -> A : Ouvrir la liste des inscriptions en attente
+A --> M : Afficher la liste et la pièce d'identité
+M -> A : Valider, ou refuser avec un motif
+alt Inscription validée
+  A -> A : Passer le compte à « Actif »
+  A -> E : Envoyer l'e-mail de confirmation
+else Inscription refusée
+  A -> A : Passer le compte à « Refusé »
+  A -> E : Envoyer l'e-mail avec le motif
+end
+A --> M : Mettre à jour la liste
+@enduml

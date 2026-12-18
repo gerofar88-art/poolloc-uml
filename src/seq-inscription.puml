@@ -1,0 +1,23 @@
+@startuml
+skinparam monochrome true
+skinparam shadowing false
+skinparam defaultFontName "DejaVu Sans"
+skinparam defaultFontSize 12
+skinparam ArrowColor black
+autonumber
+
+actor "Visiteur" as V
+participant "Application" as A
+participant "Service d'e-mails" as E
+
+V -> A : Saisir le formulaire\n(pseudonyme, e-mail, mot de passe,\npièce d'identité, case « majeur »)
+A -> A : Contrôler les champs et le fichier joint
+A -> A : Vérifier que le pseudonyme\net l'e-mail sont libres
+alt Données invalides ou déjà utilisées
+  A --> V : Afficher les messages d'erreur
+else Données valides
+  A -> A : Créer le compte avec le statut\n« En attente »
+  A -> E : Envoyer l'e-mail « inscription reçue »
+  A --> V : Afficher « en attente de validation »
+end
+@enduml

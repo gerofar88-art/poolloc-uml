@@ -1,0 +1,18 @@
+@startuml
+skinparam monochrome true
+skinparam shadowing false
+skinparam defaultFontName "DejaVu Sans"
+skinparam defaultFontSize 12
+skinparam ArrowColor black
+skinparam actorStyle hollow
+left to right direction
+
+actor "Modérateur" as M
+
+rectangle "PoolLoc" {
+  usecase "Traiter les signalements" as UC
+}
+
+M --> UC
+
+@enduml

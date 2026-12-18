@@ -1,0 +1,63 @@
+@startuml
+skinparam monochrome true
+skinparam shadowing false
+skinparam defaultFontName "DejaVu Sans"
+skinparam defaultFontSize 11
+skinparam ArrowColor black
+skinparam classAttributeIconSize 0
+hide circle
+hide empty members
+
+class Utilisateur {
+  pseudonyme : chaîne
+  email : chaîne
+  motDePasse : chaîne
+  statut : StatutCompte
+  dateInscription : date
+}
+
+class DocumentIdentite {
+  numero : entier
+  fichier : chaîne
+  dateDepot : date
+}
+
+class Profil {
+  idProfil : entier
+  age : entier
+  genre : chaîne
+  ville : chaîne
+  presentation : texte
+  photo : chaîne
+}
+
+class ListeAmis {
+  numero : entier
+  nom : chaîne
+  description : texte
+}
+
+class Piscine {
+  numero : entier
+  adresse : chaîne
+  description : texte
+  conditions : texte
+  capaciteMax : entier
+  equipements : chaîne
+  photo : chaîne
+}
+
+class Disponibilite {
+  idDispo : entier
+  date : date
+  creneau : Creneau
+}
+
+Utilisateur "1" -- "1" DocumentIdentite
+Utilisateur "1" -- "1" Profil
+Utilisateur "1" -- "0..*" Piscine : possède
+Piscine "1" -- "1..*" Disponibilite : propose
+Utilisateur "1" -- "0..*" ListeAmis : possède
+ListeAmis "0..*" -- "0..*" Utilisateur : regroupe
+
+@enduml

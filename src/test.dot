@@ -1,0 +1,23 @@
+digraph G {
+  graph [rankdir=LR, nodesep=0.4, ranksep=0.6, splines=ortho];
+  node [fontname="DejaVu Sans", fontsize=11];
+  edge [fontname="DejaVu Sans", fontsize=10];
+
+  U [shape=plaintext, label=<
+    <TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="4">
+      <TR><TD BORDER="1" SIDES="B" BGCOLOR="#efefef"><B>UTILISATEUR</B></TD></TR>
+      <TR><TD ALIGN="LEFT"><U>pseudonyme</U></TD></TR>
+      <TR><TD ALIGN="LEFT">email</TD></TR>
+    </TABLE>>];
+
+  P [shape=plaintext, label=<
+    <TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="4">
+      <TR><TD BORDER="1" SIDES="B" BGCOLOR="#efefef"><B>PISCINE</B></TD></TR>
+      <TR><TD ALIGN="LEFT"><U>numero</U></TD></TR>
+      <TR><TD ALIGN="LEFT">adresse</TD></TR>
+    </TABLE>>];
+
+  A [shape=diamond, label="posséder", width=1.1, height=0.7];
+  U -> A [taillabel="0,N", labeldistance=2.2];
+  A -> P [headlabel="1,1", labeldistance=2.2];
+}

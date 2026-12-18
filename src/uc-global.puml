@@ -1,0 +1,84 @@
+﻿@startuml
+skinparam monochrome true
+skinparam shadowing false
+skinparam defaultFontName "DejaVu Sans"
+skinparam defaultFontSize 11
+skinparam ArrowColor black
+skinparam actorStyle hollow
+skinparam packageStyle rectangle
+left to right direction
+
+actor "Visiteur" as V
+actor "Utilisateur\n(propriétaire ou locataire)" as U
+actor "Modérateur" as M
+actor "Service d'e-mails" as E <<secondaire>>
+actor "Service de cartographie" as C <<secondaire>>
+
+rectangle "PoolLoc" {
+  package "Compte" {
+    usecase "Consulter la page\nd'accueil" as UC01
+    usecase "S'inscrire" as UC02
+    usecase "Transmettre un\ndocument d'identité" as UC03
+    usecase "S'authentifier" as UC04
+    usecase "Réinitialiser le\nmot de passe" as UC05
+    usecase "Gérer son profil" as UC06
+  }
+  package "Piscines" {
+    usecase "Gérer ses piscines" as UC07
+    usecase "Gérer les\ndisponibilités" as UC08
+  }
+  package "Réservations" {
+    usecase "Rechercher une\npiscine" as UC09
+    usecase "Demander une\nréservation" as UC10
+    usecase "Gérer les\nparticipants" as UC11
+    usecase "Gérer ses\nréservations" as UC12
+    usecase "Annuler une\nréservation" as UC13
+    usecase "Traiter une\nréservation" as UC14
+    usecase "Signaler un problème\nde réservation" as UC19
+  }
+  package "Messagerie" {
+    usecase "Consulter les\nconversations" as UC15
+    usecase "Envoyer un message" as UC16
+    usecase "Bloquer une\nconversation" as UC17
+    usecase "Signaler un profil\nou une conversation" as UC18
+  }
+  package "Modération" {
+    usecase "Valider ou refuser\nune inscription" as UC20
+    usecase "Traiter les\nsignalements" as UC21
+    usecase "Traiter un problème\nde réservation" as UC22
+  }
+}
+
+V --> UC01
+V --> UC02
+V --> UC04
+V --> UC05
+
+U --> UC06
+U --> UC07
+U --> UC08
+U --> UC10
+U --> UC12
+U --> UC14
+U --> UC15
+U --> UC16
+U --> UC17
+U --> UC18
+U --> UC19
+
+M --> UC20
+M --> UC21
+M --> UC22
+
+UC02 ..> UC03 : <<include>>
+UC10 ..> UC09 : <<include>>
+UC10 ..> UC11 : <<include>>
+UC04 <.. UC05 : <<extend>>
+UC12 <.. UC13 : <<extend>>
+UC14 <.. UC13 : <<extend>>
+
+UC02 --> E : e-mail de confirmation
+UC20 --> E : e-mail de décision
+UC10 --> C : adresses et distances
+
+@enduml

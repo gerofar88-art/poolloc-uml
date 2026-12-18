@@ -1,0 +1,159 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2700" height="2320" viewBox="0 0 2700 2320">
+<defs><marker id="arrow" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="12" markerHeight="12" orient="auto-start-reverse"><path d="M0,0 L12,6 L0,12 z" fill="black"/></marker></defs>
+<rect x="260" y="260" width="2000" height="1760" fill="none" stroke="black" stroke-width="3"/>
+<text x="300" y="330" font-family="DejaVu Sans" font-size="40" font-weight="bold">PoolLoc</text>
+<ellipse cx="520" cy="430" rx="210" ry="85" fill="#f7f7f7" stroke="black" stroke-width="3"/>
+<text x="520" y="408.4" font-family="DejaVu Sans" font-size="36" font-weight="normal" text-anchor="middle">Consulter la page</text>
+<text x="520" y="452.3" font-family="DejaVu Sans" font-size="36" font-weight="normal" text-anchor="middle">d'accueil</text>
+<ellipse cx="520" cy="640" rx="210" ry="85" fill="#f7f7f7" stroke="black" stroke-width="3"/>
+<text x="520" y="640.0" font-family="DejaVu Sans" font-size="36" font-weight="normal" text-anchor="middle">S'inscrire</text>
+<ellipse cx="520" cy="850" rx="210" ry="85" fill="#f7f7f7" stroke="black" stroke-width="3"/>
+<text x="520" y="828.4" font-family="DejaVu Sans" font-size="36" font-weight="normal" text-anchor="middle">Transmettre un</text>
+<text x="520" y="872.3" font-family="DejaVu Sans" font-size="36" font-weight="normal" text-anchor="middle">document d'identité</text>
+<ellipse cx="520" cy="1060" rx="210" ry="85" fill="#f7f7f7" stroke="black" stroke-width="3"/>
+<text x="520" y="1060.0" font-family="DejaVu Sans" font-size="36" font-weight="normal" text-anchor="middle">S'authentifier</text>
+<ellipse cx="520" cy="1270" rx="210" ry="85" fill="#f7f7f7" stroke="black" stroke-width="3"/>
+<text x="520" y="1248.4" font-family="DejaVu Sans" font-size="36" font-weight="normal" text-anchor="middle">Réinitialiser</text>
+<text x="520" y="1292.3" font-family="DejaVu Sans" font-size="36" font-weight="normal" text-anchor="middle">le mot de passe</text>
+<ellipse cx="1030" cy="430" rx="210" ry="85" fill="#f7f7f7" stroke="black" stroke-width="3"/>
+<text x="1030" y="430.0" font-family="DejaVu Sans" font-size="36" font-weight="normal" text-anchor="middle">Gérer son profil</text>
+<ellipse cx="1030" cy="640" rx="210" ry="85" fill="#f7f7f7" stroke="black" stroke-width="3"/>
+<text x="1030" y="640.0" font-family="DejaVu Sans" font-size="36" font-weight="normal" text-anchor="middle">Gérer ses piscines</text>
+<ellipse cx="1030" cy="850" rx="210" ry="85" fill="#f7f7f7" stroke="black" stroke-width="3"/>
+<text x="1030" y="828.4" font-family="DejaVu Sans" font-size="36" font-weight="normal" text-anchor="middle">Gérer les</text>
+<text x="1030" y="872.3" font-family="DejaVu Sans" font-size="36" font-weight="normal" text-anchor="middle">disponibilités</text>
+<ellipse cx="1030" cy="1060" rx="210" ry="85" fill="#f7f7f7" stroke="black" stroke-width="3"/>
+<text x="1030" y="1038.4" font-family="DejaVu Sans" font-size="36" font-weight="normal" text-anchor="middle">Rechercher une</text>
+<text x="1030" y="1082.3" font-family="DejaVu Sans" font-size="36" font-weight="normal" text-anchor="middle">piscine</text>
+<ellipse cx="1030" cy="1270" rx="210" ry="85" fill="#f7f7f7" stroke="black" stroke-width="3"/>
+<text x="1030" y="1248.4" font-family="DejaVu Sans" font-size="36" font-weight="normal" text-anchor="middle">Demander une</text>
+<text x="1030" y="1292.3" font-family="DejaVu Sans" font-size="36" font-weight="normal" text-anchor="middle">réservation</text>
+<ellipse cx="1030" cy="1480" rx="210" ry="85" fill="#f7f7f7" stroke="black" stroke-width="3"/>
+<text x="1030" y="1458.4" font-family="DejaVu Sans" font-size="36" font-weight="normal" text-anchor="middle">Gérer les</text>
+<text x="1030" y="1502.3" font-family="DejaVu Sans" font-size="36" font-weight="normal" text-anchor="middle">participants</text>
+<ellipse cx="1030" cy="1690" rx="210" ry="85" fill="#f7f7f7" stroke="black" stroke-width="3"/>
+<text x="1030" y="1668.4" font-family="DejaVu Sans" font-size="36" font-weight="normal" text-anchor="middle">Modifier la liste</text>
+<text x="1030" y="1712.3" font-family="DejaVu Sans" font-size="36" font-weight="normal" text-anchor="middle">des participants</text>
+<ellipse cx="1030" cy="1900" rx="210" ry="85" fill="#f7f7f7" stroke="black" stroke-width="3"/>
+<text x="1030" y="1878.4" font-family="DejaVu Sans" font-size="36" font-weight="normal" text-anchor="middle">Gérer les listes</text>
+<text x="1030" y="1922.3" font-family="DejaVu Sans" font-size="36" font-weight="normal" text-anchor="middle">d'amis</text>
+<ellipse cx="1540" cy="430" rx="210" ry="85" fill="#f7f7f7" stroke="black" stroke-width="3"/>
+<text x="1540" y="408.4" font-family="DejaVu Sans" font-size="36" font-weight="normal" text-anchor="middle">Gérer ses</text>
+<text x="1540" y="452.3" font-family="DejaVu Sans" font-size="36" font-weight="normal" text-anchor="middle">réservations</text>
+<ellipse cx="1540" cy="640" rx="210" ry="85" fill="#f7f7f7" stroke="black" stroke-width="3"/>
+<text x="1540" y="618.4" font-family="DejaVu Sans" font-size="36" font-weight="normal" text-anchor="middle">Annuler une</text>
+<text x="1540" y="662.3" font-family="DejaVu Sans" font-size="36" font-weight="normal" text-anchor="middle">réservation</text>
+<ellipse cx="1540" cy="850" rx="210" ry="85" fill="#f7f7f7" stroke="black" stroke-width="3"/>
+<text x="1540" y="828.4" font-family="DejaVu Sans" font-size="36" font-weight="normal" text-anchor="middle">Traiter une</text>
+<text x="1540" y="872.3" font-family="DejaVu Sans" font-size="36" font-weight="normal" text-anchor="middle">réservation</text>
+<ellipse cx="1540" cy="1060" rx="210" ry="85" fill="#f7f7f7" stroke="black" stroke-width="3"/>
+<text x="1540" y="1038.4" font-family="DejaVu Sans" font-size="36" font-weight="normal" text-anchor="middle">Consulter les</text>
+<text x="1540" y="1082.3" font-family="DejaVu Sans" font-size="36" font-weight="normal" text-anchor="middle">conversations</text>
+<ellipse cx="1540" cy="1270" rx="210" ry="85" fill="#f7f7f7" stroke="black" stroke-width="3"/>
+<text x="1540" y="1270.0" font-family="DejaVu Sans" font-size="36" font-weight="normal" text-anchor="middle">Envoyer un message</text>
+<ellipse cx="1540" cy="1480" rx="210" ry="85" fill="#f7f7f7" stroke="black" stroke-width="3"/>
+<text x="1540" y="1458.4" font-family="DejaVu Sans" font-size="36" font-weight="normal" text-anchor="middle">Bloquer une</text>
+<text x="1540" y="1502.3" font-family="DejaVu Sans" font-size="36" font-weight="normal" text-anchor="middle">conversation</text>
+<ellipse cx="1540" cy="1690" rx="210" ry="85" fill="#f7f7f7" stroke="black" stroke-width="3"/>
+<text x="1540" y="1668.4" font-family="DejaVu Sans" font-size="36" font-weight="normal" text-anchor="middle">Signaler un profil</text>
+<text x="1540" y="1712.3" font-family="DejaVu Sans" font-size="36" font-weight="normal" text-anchor="middle">ou une conversation</text>
+<ellipse cx="1540" cy="1900" rx="210" ry="85" fill="#f7f7f7" stroke="black" stroke-width="3"/>
+<text x="1540" y="1878.4" font-family="DejaVu Sans" font-size="36" font-weight="normal" text-anchor="middle">Signaler un problème</text>
+<text x="1540" y="1922.3" font-family="DejaVu Sans" font-size="36" font-weight="normal" text-anchor="middle">de réservation</text>
+<ellipse cx="2000" cy="430" rx="210" ry="85" fill="#f7f7f7" stroke="black" stroke-width="3"/>
+<text x="2000" y="408.4" font-family="DejaVu Sans" font-size="36" font-weight="normal" text-anchor="middle">Valider ou refuser</text>
+<text x="2000" y="452.3" font-family="DejaVu Sans" font-size="36" font-weight="normal" text-anchor="middle">une inscription</text>
+<ellipse cx="2000" cy="640" rx="210" ry="85" fill="#f7f7f7" stroke="black" stroke-width="3"/>
+<text x="2000" y="618.4" font-family="DejaVu Sans" font-size="36" font-weight="normal" text-anchor="middle">Traiter les</text>
+<text x="2000" y="662.3" font-family="DejaVu Sans" font-size="36" font-weight="normal" text-anchor="middle">signalements</text>
+<ellipse cx="2000" cy="850" rx="210" ry="85" fill="#f7f7f7" stroke="black" stroke-width="3"/>
+<text x="2000" y="828.4" font-family="DejaVu Sans" font-size="36" font-weight="normal" text-anchor="middle">Traiter un problème</text>
+<text x="2000" y="872.3" font-family="DejaVu Sans" font-size="36" font-weight="normal" text-anchor="middle">de réservation</text>
+<circle cx="120" cy="596" r="22" fill="none" stroke="black" stroke-width="3"/>
+<line x1="120" y1="618" x2="120" y2="672" stroke="black" stroke-width="3"/>
+<line x1="120" y1="636" x2="86" y2="662" stroke="black" stroke-width="3"/>
+<line x1="120" y1="636" x2="154" y2="662" stroke="black" stroke-width="3"/>
+<line x1="120" y1="672" x2="94" y2="712" stroke="black" stroke-width="3"/>
+<line x1="120" y1="672" x2="146" y2="712" stroke="black" stroke-width="3"/>
+<text x="120" y="758.0" font-family="DejaVu Sans" font-size="32" font-weight="normal" text-anchor="middle">Visiteur</text>
+<circle cx="1285" cy="26" r="22" fill="none" stroke="black" stroke-width="3"/>
+<line x1="1285" y1="48" x2="1285" y2="102" stroke="black" stroke-width="3"/>
+<line x1="1285" y1="66" x2="1251" y2="92" stroke="black" stroke-width="3"/>
+<line x1="1285" y1="66" x2="1319" y2="92" stroke="black" stroke-width="3"/>
+<line x1="1285" y1="102" x2="1259" y2="142" stroke="black" stroke-width="3"/>
+<line x1="1285" y1="102" x2="1311" y2="142" stroke="black" stroke-width="3"/>
+<text x="1285" y="188.0" font-family="DejaVu Sans" font-size="32" font-weight="normal" text-anchor="middle">Utilisateur (propriétaire ou locataire)</text>
+<circle cx="2450" cy="596" r="22" fill="none" stroke="black" stroke-width="3"/>
+<line x1="2450" y1="618" x2="2450" y2="672" stroke="black" stroke-width="3"/>
+<line x1="2450" y1="636" x2="2416" y2="662" stroke="black" stroke-width="3"/>
+<line x1="2450" y1="636" x2="2484" y2="662" stroke="black" stroke-width="3"/>
+<line x1="2450" y1="672" x2="2424" y2="712" stroke="black" stroke-width="3"/>
+<line x1="2450" y1="672" x2="2476" y2="712" stroke="black" stroke-width="3"/>
+<text x="2450" y="758.0" font-family="DejaVu Sans" font-size="32" font-weight="normal" text-anchor="middle">Modérateur</text>
+<circle cx="2420" cy="46" r="22" fill="none" stroke="black" stroke-width="3"/>
+<line x1="2420" y1="68" x2="2420" y2="122" stroke="black" stroke-width="3"/>
+<line x1="2420" y1="86" x2="2386" y2="112" stroke="black" stroke-width="3"/>
+<line x1="2420" y1="86" x2="2454" y2="112" stroke="black" stroke-width="3"/>
+<line x1="2420" y1="122" x2="2394" y2="162" stroke="black" stroke-width="3"/>
+<line x1="2420" y1="122" x2="2446" y2="162" stroke="black" stroke-width="3"/>
+<text x="2374" y="198.0" font-family="DejaVu Sans" font-size="26" font-weight="normal" text-anchor="end">«secondaire»</text>
+<text x="2374" y="240.0" font-family="DejaVu Sans" font-size="32" font-weight="normal" text-anchor="end">Service d'e-mails</text>
+<circle cx="1280" cy="2096" r="22" fill="none" stroke="black" stroke-width="3"/>
+<line x1="1280" y1="2118" x2="1280" y2="2172" stroke="black" stroke-width="3"/>
+<line x1="1280" y1="2136" x2="1246" y2="2162" stroke="black" stroke-width="3"/>
+<line x1="1280" y1="2136" x2="1314" y2="2162" stroke="black" stroke-width="3"/>
+<line x1="1280" y1="2172" x2="1254" y2="2212" stroke="black" stroke-width="3"/>
+<line x1="1280" y1="2172" x2="1306" y2="2212" stroke="black" stroke-width="3"/>
+<text x="1280" y="2248.0" font-family="DejaVu Sans" font-size="26" font-weight="normal" text-anchor="middle">«secondaire»</text>
+<text x="1280" y="2290.0" font-family="DejaVu Sans" font-size="32" font-weight="normal" text-anchor="middle">Service de cartographie</text>
+<line x1="164.0" y1="640.0" x2="310.0" y2="640.0" stroke="black" stroke-width="3" marker-end="url(#arrow)"/>
+<line x1="310.0" y1="430.0" x2="310.0" y2="1270.0" stroke="black" stroke-width="3"/>
+<line x1="310.0" y1="430.0" x2="310.0" y2="430.0" stroke="black" stroke-width="3" marker-end="url(#arrow)"/>
+<line x1="310.0" y1="640.0" x2="310.0" y2="640.0" stroke="black" stroke-width="3" marker-end="url(#arrow)"/>
+<line x1="310.0" y1="1060.0" x2="310.0" y2="1060.0" stroke="black" stroke-width="3" marker-end="url(#arrow)"/>
+<line x1="1285.0" y1="150.0" x2="1285.0" y2="330.0" stroke="black" stroke-width="3"/>
+<line x1="820.0" y1="330.0" x2="1330.0" y2="330.0" stroke="black" stroke-width="3"/>
+<line x1="820.0" y1="330.0" x2="820.0" y2="1900.0" stroke="black" stroke-width="3"/>
+<line x1="1330.0" y1="330.0" x2="1330.0" y2="1900.0" stroke="black" stroke-width="3"/>
+<line x1="820.0" y1="430.0" x2="820.0" y2="430.0" stroke="black" stroke-width="3" marker-end="url(#arrow)"/>
+<line x1="820.0" y1="640.0" x2="820.0" y2="640.0" stroke="black" stroke-width="3" marker-end="url(#arrow)"/>
+<line x1="820.0" y1="850.0" x2="820.0" y2="850.0" stroke="black" stroke-width="3" marker-end="url(#arrow)"/>
+<line x1="820.0" y1="1060.0" x2="820.0" y2="1060.0" stroke="black" stroke-width="3" marker-end="url(#arrow)"/>
+<line x1="820.0" y1="1270.0" x2="820.0" y2="1270.0" stroke="black" stroke-width="3" marker-end="url(#arrow)"/>
+<line x1="820.0" y1="1480.0" x2="820.0" y2="1480.0" stroke="black" stroke-width="3" marker-end="url(#arrow)"/>
+<line x1="820.0" y1="1690.0" x2="820.0" y2="1690.0" stroke="black" stroke-width="3" marker-end="url(#arrow)"/>
+<line x1="820.0" y1="1900.0" x2="820.0" y2="1900.0" stroke="black" stroke-width="3" marker-end="url(#arrow)"/>
+<line x1="1330.0" y1="430.0" x2="1330.0" y2="430.0" stroke="black" stroke-width="3" marker-end="url(#arrow)"/>
+<line x1="1330.0" y1="640.0" x2="1330.0" y2="640.0" stroke="black" stroke-width="3" marker-end="url(#arrow)"/>
+<line x1="1330.0" y1="850.0" x2="1330.0" y2="850.0" stroke="black" stroke-width="3" marker-end="url(#arrow)"/>
+<line x1="1330.0" y1="1060.0" x2="1330.0" y2="1060.0" stroke="black" stroke-width="3" marker-end="url(#arrow)"/>
+<line x1="1330.0" y1="1270.0" x2="1330.0" y2="1270.0" stroke="black" stroke-width="3" marker-end="url(#arrow)"/>
+<line x1="1330.0" y1="1480.0" x2="1330.0" y2="1480.0" stroke="black" stroke-width="3" marker-end="url(#arrow)"/>
+<line x1="1330.0" y1="1690.0" x2="1330.0" y2="1690.0" stroke="black" stroke-width="3" marker-end="url(#arrow)"/>
+<line x1="1330.0" y1="1900.0" x2="1330.0" y2="1900.0" stroke="black" stroke-width="3" marker-end="url(#arrow)"/>
+<line x1="2416.0" y1="640.0" x2="2230.0" y2="640.0" stroke="black" stroke-width="3" marker-end="url(#arrow)"/>
+<line x1="2230.0" y1="430.0" x2="2230.0" y2="850.0" stroke="black" stroke-width="3"/>
+<line x1="2230.0" y1="430.0" x2="2210.0" y2="430.0" stroke="black" stroke-width="3" marker-end="url(#arrow)"/>
+<line x1="2230.0" y1="640.0" x2="2210.0" y2="640.0" stroke="black" stroke-width="3" marker-end="url(#arrow)"/>
+<line x1="2230.0" y1="850.0" x2="2210.0" y2="850.0" stroke="black" stroke-width="3" marker-end="url(#arrow)"/>
+<line x1="520.0" y1="725.0" x2="520.0" y2="765.0" stroke="black" stroke-width="3" stroke-dasharray="12,10" marker-end="url(#arrow)"/>
+<text x="650" y="752" font-family="DejaVu Sans" font-size="26" font-style="italic" text-anchor="middle">«include»</text>
+<line x1="520.0" y1="1185.0" x2="520.0" y2="1145.0" stroke="black" stroke-width="3" stroke-dasharray="12,10" marker-end="url(#arrow)"/>
+<text x="650" y="1165" font-family="DejaVu Sans" font-size="26" font-style="italic" text-anchor="middle">«extend»</text>
+<line x1="1030.0" y1="725.0" x2="1030.0" y2="765.0" stroke="black" stroke-width="3" stroke-dasharray="12,10" marker-end="url(#arrow)"/>
+<text x="1160" y="752" font-family="DejaVu Sans" font-size="26" font-style="italic" text-anchor="middle">«include»</text>
+<line x1="1030.0" y1="1185.0" x2="1030.0" y2="1145.0" stroke="black" stroke-width="3" stroke-dasharray="12,10" marker-end="url(#arrow)"/>
+<text x="1160" y="1172" font-family="DejaVu Sans" font-size="26" font-style="italic" text-anchor="middle">«include»</text>
+<line x1="1030.0" y1="1355.0" x2="1030.0" y2="1395.0" stroke="black" stroke-width="3" stroke-dasharray="12,10" marker-end="url(#arrow)"/>
+<text x="1160" y="1382" font-family="DejaVu Sans" font-size="26" font-style="italic" text-anchor="middle">«include»</text>
+<line x1="1540.0" y1="555.0" x2="1540.0" y2="515.0" stroke="black" stroke-width="3" stroke-dasharray="12,10" marker-end="url(#arrow)"/>
+<text x="1670" y="535" font-family="DejaVu Sans" font-size="26" font-style="italic" text-anchor="middle">«extend»</text>
+<line x1="1540.0" y1="725.0" x2="1540.0" y2="765.0" stroke="black" stroke-width="3" stroke-dasharray="12,10" marker-end="url(#arrow)"/>
+<text x="1670" y="752" font-family="DejaVu Sans" font-size="26" font-style="italic" text-anchor="middle">«extend»</text>
+<polyline points="730.0,640.0 770.0,640.0 770.0,310.0 2420.0,310.0 2420.0,162.0" fill="none" stroke="black" stroke-width="3" marker-end="url(#arrow)"/>
+<text x="1500" y="298" font-family="DejaVu Sans" font-size="24" font-style="normal" text-anchor="middle">e-mail de confirmation</text>
+<polyline points="2000.0,345.0 2000.0,310.0 2420.0,310.0 2420.0,162.0" fill="none" stroke="black" stroke-width="3" marker-end="url(#arrow)"/>
+<text x="2050" y="298" font-family="DejaVu Sans" font-size="24" font-style="normal" text-anchor="middle">e-mail de décision</text>
+<polyline points="1240.0,1270.0 1280.0,1270.0 1280.0,2090.0" fill="none" stroke="black" stroke-width="3" marker-end="url(#arrow)"/>
+<text x="1430" y="2090" font-family="DejaVu Sans" font-size="24" font-style="normal" text-anchor="start">adresses et distances</text>
+</svg>

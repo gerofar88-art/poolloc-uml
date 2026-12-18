@@ -1,0 +1,73 @@
+@startuml
+skinparam monochrome true
+skinparam shadowing false
+skinparam defaultFontName "DejaVu Sans"
+skinparam defaultFontSize 11
+skinparam ArrowColor black
+skinparam classAttributeIconSize 0
+hide circle
+hide empty members
+
+class Utilisateur {
+  pseudonyme : chaîne
+  email : chaîne
+  statut : StatutCompte
+}
+
+class Disponibilite {
+  idDispo : entier
+  date : date
+  creneau : Creneau
+}
+
+class Reservation {
+  numero : entier
+  date : date
+  statut : StatutReservation
+  nbPersonnes : entier
+  dateModifParticipants : date
+}
+
+class ParticipantExterne {
+  idParticipant : entier
+  nom : chaîne
+  prenom : chaîne
+  dateNaissance : date
+  telephone : chaîne
+  email : chaîne
+}
+
+class Conversation {
+  numero : entier
+  dateCreation : date
+}
+
+class Message {
+  numero : entier
+  contenu : texte
+  date : date
+}
+
+class Blocage {
+  idBlocage : entier
+  dateBlocage : date
+}
+
+class Lecture {
+  idLecture : entier
+  dateLecture : date
+}
+
+Utilisateur "1" -- "0..*" Reservation : demande
+Disponibilite "1" -- "0..1" Reservation : est réservée
+Utilisateur "0..*" -- "0..*" Reservation : participe
+Reservation "1" -- "0..*" ParticipantExterne : inclut
+Reservation "1" -- "1" Conversation : ouvre
+Conversation "1" -- "0..*" Message : contient
+Utilisateur "1" -- "0..*" Message : écrit
+Utilisateur "1" -- "0..*" Blocage : bloque
+Conversation "1" -- "0..*" Blocage : est bloquée
+Utilisateur "1" -- "0..*" Lecture : lit
+Message "1" -- "0..*" Lecture : est lu
+
+@enduml

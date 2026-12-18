@@ -1,0 +1,20 @@
+@startuml
+skinparam monochrome true
+skinparam shadowing false
+skinparam defaultFontName "DejaVu Sans"
+skinparam defaultFontSize 12
+skinparam ArrowColor black
+skinparam actorStyle hollow
+left to right direction
+
+actor "Utilisateur (propriétaire)" as P
+
+rectangle "PoolLoc" {
+  usecase "Traiter une réservation\n(accepter ou refuser)" as UC
+  usecase "Annuler une réservation\nacceptée" as A
+}
+
+P --> UC
+A .> UC : <<extend>>\n(délai respecté)
+
+@enduml

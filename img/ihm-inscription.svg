@@ -1,0 +1,52 @@
+﻿<svg xmlns="http://www.w3.org/2000/svg" width="760" height="640" viewBox="0 0 760 640" font-family="Segoe UI, Arial, sans-serif">
+  <rect x="0" y="0" width="760" height="640" fill="#ffffff"/>
+
+  <!-- barre de navigation -->
+  <rect x="0" y="0" width="760" height="56" fill="#ffffff"/>
+  <line x1="0" y1="56" x2="760" y2="56" stroke="#dcdcdc" stroke-width="1"/>
+  <text x="28" y="36" font-size="20" font-weight="600" fill="#1f6f8b">PoolLoc</text>
+  <text x="636" y="34" font-size="13" fill="#555555" text-anchor="end">Accueil</text>
+  <text x="732" y="34" font-size="13" fill="#555555" text-anchor="end">Connexion</text>
+
+  <!-- carte du formulaire -->
+  <text x="380" y="104" font-size="22" font-weight="600" fill="#222222" text-anchor="middle">Créer un compte</text>
+  <text x="380" y="128" font-size="13" fill="#666666" text-anchor="middle">La validation se fait sous 24 h après réception de votre pièce d'identité.</text>
+
+  <!-- pseudonyme -->
+  <text x="150" y="170" font-size="13" fill="#333333">Pseudonyme</text>
+  <rect x="150" y="178" width="460" height="36" rx="4" fill="#ffffff" stroke="#c8c8c8"/>
+  <text x="162" y="201" font-size="13" fill="#9a9a9a">Le nom qui apparaîtra sur votre profil</text>
+
+  <!-- e-mail -->
+  <text x="150" y="240" font-size="13" fill="#333333">Adresse e-mail</text>
+  <rect x="150" y="248" width="460" height="36" rx="4" fill="#ffffff" stroke="#c8c8c8"/>
+  <text x="162" y="271" font-size="13" fill="#9a9a9a">vous@exemple.fr</text>
+
+  <!-- mots de passe -->
+  <text x="150" y="310" font-size="13" fill="#333333">Mot de passe</text>
+  <rect x="150" y="318" width="222" height="36" rx="4" fill="#ffffff" stroke="#c8c8c8"/>
+  <text x="162" y="341" font-size="13" fill="#9a9a9a">8 caractères minimum</text>
+
+  <text x="388" y="310" font-size="13" fill="#333333">Confirmation</text>
+  <rect x="388" y="318" width="222" height="36" rx="4" fill="#ffffff" stroke="#c8c8c8"/>
+  <text x="400" y="341" font-size="13" fill="#9a9a9a">••••••••</text>
+
+  <!-- pièce d'identité -->
+  <text x="150" y="380" font-size="13" fill="#333333">Pièce d'identité</text>
+  <rect x="150" y="388" width="460" height="70" rx="4" fill="#fafafa" stroke="#c8c8c8" stroke-dasharray="5 4"/>
+  <rect x="168" y="406" width="96" height="30" rx="3" fill="#ffffff" stroke="#9a9a9a"/>
+  <text x="182" y="426" font-size="12" fill="#444444">Parcourir…</text>
+  <text x="280" y="426" font-size="12" fill="#8a8a8a">Photo ou PDF, 5 Mo maximum</text>
+
+  <!-- case majeur -->
+  <rect x="150" y="476" width="16" height="16" rx="2" fill="#ffffff" stroke="#8a8a8a"/>
+  <text x="176" y="489" font-size="13" fill="#333333">Je certifie être majeur(e) et j'accepte les conditions d'utilisation.</text>
+
+  <!-- boutons -->
+  <rect x="150" y="518" width="110" height="38" rx="4" fill="#ffffff" stroke="#c8c8c8"/>
+  <text x="205" y="542" font-size="13" fill="#444444" text-anchor="middle">Annuler</text>
+  <rect x="470" y="518" width="140" height="38" rx="4" fill="#1f6f8b"/>
+  <text x="540" y="542" font-size="13" fill="#ffffff" text-anchor="middle">S'inscrire</text>
+
+  <text x="150" y="590" font-size="12" fill="#8a8a8a">Votre pièce d'identité n'est consultée que par les modérateurs.</text>
+</svg>

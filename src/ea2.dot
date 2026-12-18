@@ -1,0 +1,135 @@
+digraph EA {
+  graph [rankdir=TB, nodesep=0.3, ranksep=0.5, splines=polyline, pad=0.05, bgcolor="white"];
+  node [fontname="DejaVu Sans", fontsize=12];
+  edge [fontname="DejaVu Sans", fontsize=11, color=black, penwidth=1.1, labeldistance=2.2];
+
+  UTILISATEUR [shape=plaintext, label=<
+    <TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3">
+      <TR><TD BORDER="1" SIDES="B" BGCOLOR="#efefef"><B>UTILISATEUR</B></TD></TR>
+      <TR><TD ALIGN="LEFT"><U>pseudonyme</U></TD></TR>
+      <TR><TD ALIGN="LEFT">email</TD></TR>
+    </TABLE>>];
+
+  DOCUMENT [shape=plaintext, label=<
+    <TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3">
+      <TR><TD BORDER="1" SIDES="B" BGCOLOR="#efefef"><B>DOCUMENT_IDENTITE</B></TD></TR>
+      <TR><TD ALIGN="LEFT"><U>numero</U></TD></TR>
+    </TABLE>>];
+
+  PROFIL [shape=plaintext, label=<
+    <TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3">
+      <TR><TD BORDER="1" SIDES="B" BGCOLOR="#efefef"><B>PROFIL</B></TD></TR>
+      <TR><TD ALIGN="LEFT"><U>idProfil</U></TD></TR>
+      <TR><TD ALIGN="LEFT">ville</TD></TR>
+    </TABLE>>];
+
+  LISTE [shape=plaintext, label=<
+    <TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3">
+      <TR><TD BORDER="1" SIDES="B" BGCOLOR="#efefef"><B>LISTE_AMIS</B></TD></TR>
+      <TR><TD ALIGN="LEFT"><U>numero</U></TD></TR>
+    </TABLE>>];
+
+  PISCINE [shape=plaintext, label=<
+    <TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3">
+      <TR><TD BORDER="1" SIDES="B" BGCOLOR="#efefef"><B>PISCINE</B></TD></TR>
+      <TR><TD ALIGN="LEFT"><U>numero</U></TD></TR>
+      <TR><TD ALIGN="LEFT">adresse</TD></TR>
+    </TABLE>>];
+
+  DISPO [shape=plaintext, label=<
+    <TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3">
+      <TR><TD BORDER="1" SIDES="B" BGCOLOR="#efefef"><B>DISPONIBILITE</B></TD></TR>
+      <TR><TD ALIGN="LEFT"><U>idDispo</U></TD></TR>
+      <TR><TD ALIGN="LEFT">date</TD></TR>
+    </TABLE>>];
+
+  RESA [shape=plaintext, label=<
+    <TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3">
+      <TR><TD BORDER="1" SIDES="B" BGCOLOR="#efefef"><B>RESERVATION</B></TD></TR>
+      <TR><TD ALIGN="LEFT"><U>numero</U></TD></TR>
+      <TR><TD ALIGN="LEFT">statut</TD></TR>
+    </TABLE>>];
+
+  EXTERNE [shape=plaintext, label=<
+    <TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3">
+      <TR><TD BORDER="1" SIDES="B" BGCOLOR="#efefef"><B>PARTICIPANT_EXTERNE</B></TD></TR>
+      <TR><TD ALIGN="LEFT"><U>idParticipant</U></TD></TR>
+      <TR><TD ALIGN="LEFT">nom</TD></TR>
+    </TABLE>>];
+
+  CONVERSATION [shape=plaintext, label=<
+    <TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3">
+      <TR><TD BORDER="1" SIDES="B" BGCOLOR="#efefef"><B>CONVERSATION</B></TD></TR>
+      <TR><TD ALIGN="LEFT"><U>numero</U></TD></TR>
+    </TABLE>>];
+
+  MESSAGE [shape=plaintext, label=<
+    <TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3">
+      <TR><TD BORDER="1" SIDES="B" BGCOLOR="#efefef"><B>MESSAGE</B></TD></TR>
+      <TR><TD ALIGN="LEFT"><U>numero</U></TD></TR>
+      <TR><TD ALIGN="LEFT">contenu</TD></TR>
+    </TABLE>>];
+
+  SIGNALEMENT [shape=plaintext, label=<
+    <TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3">
+      <TR><TD BORDER="1" SIDES="B" BGCOLOR="#efefef"><B>SIGNALEMENT</B></TD></TR>
+      <TR><TD ALIGN="LEFT"><U>numero</U></TD></TR>
+      <TR><TD ALIGN="LEFT">motif</TD></TR>
+    </TABLE>>];
+
+  MODERATEUR [shape=plaintext, label=<
+    <TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3">
+      <TR><TD BORDER="1" SIDES="B" BGCOLOR="#efefef"><B>MODERATEUR</B></TD></TR>
+      <TR><TD ALIGN="LEFT"><U>identifiant</U></TD></TR>
+    </TABLE>>];
+
+  JUSTIFIER [shape=diamond, label="justifier", width=1.0, height=0.5, fontsize=11, fixedsize=true];
+  DECRIRE [shape=diamond, label="décrire", width=1.0, height=0.5, fontsize=11, fixedsize=true];
+  CONSTITUER [shape=diamond, label="constituer", width=1.0, height=0.5, fontsize=11, fixedsize=true];
+  APPARTENIR [shape=diamond, label="appartenir", width=1.0, height=0.5, fontsize=11, fixedsize=true];
+  POSSEDER [shape=diamond, label="posséder", width=1.0, height=0.5, fontsize=11, fixedsize=true];
+  PROPOSER [shape=diamond, label="proposer", width=1.0, height=0.5, fontsize=11, fixedsize=true];
+  DEMANDER [shape=diamond, label="demander", width=1.0, height=0.5, fontsize=11, fixedsize=true];
+  UTILISER [shape=diamond, label="utiliser", width=1.0, height=0.5, fontsize=11, fixedsize=true];
+  PARTICIPER [shape=diamond, label="participer", width=1.0, height=0.5, fontsize=11, fixedsize=true];
+  INCLURE [shape=diamond, label="inclure", width=1.0, height=0.5, fontsize=11, fixedsize=true];
+  OUVRIR [shape=diamond, label="ouvrir", width=1.0, height=0.5, fontsize=11, fixedsize=true];
+  CONTENIR [shape=diamond, label="contenir", width=1.0, height=0.5, fontsize=11, fixedsize=true];
+  ECRIRE [shape=diamond, label="écrire", width=1.0, height=0.5, fontsize=11, fixedsize=true];
+  EMETTRE [shape=diamond, label="émettre", width=1.0, height=0.5, fontsize=11, fixedsize=true];
+  TRAITER [shape=diamond, label="traiter", width=1.0, height=0.5, fontsize=11, fixedsize=true];
+  VALIDER [shape=diamond, label="valider", width=1.0, height=0.5, fontsize=11, fixedsize=true];
+
+  UTILISATEUR -> JUSTIFIER [taillabel="1,1", labeldistance=1.6];
+  JUSTIFIER -> DOCUMENT [headlabel="1,1", labeldistance=1.6];
+  UTILISATEUR -> DECRIRE [taillabel="1,1", labeldistance=1.6];
+  DECRIRE -> PROFIL [headlabel="1,1", labeldistance=1.6];
+  UTILISATEUR -> CONSTITUER [taillabel="0,N", labeldistance=1.6];
+  CONSTITUER -> LISTE [headlabel="1,1", labeldistance=1.6];
+  LISTE -> APPARTENIR [taillabel="0,N", labeldistance=2.2, constraint=false];
+  APPARTENIR -> UTILISATEUR [headlabel="0,N", labeldistance=2.2, constraint=false];
+  UTILISATEUR -> POSSEDER [taillabel="0,N", labeldistance=1.6];
+  POSSEDER -> PISCINE [headlabel="1,1", labeldistance=1.6];
+  PISCINE -> PROPOSER [taillabel="1,N", labeldistance=1.6];
+  PROPOSER -> DISPO [headlabel="1,1", labeldistance=1.6];
+  UTILISATEUR -> DEMANDER [taillabel="0,N", labeldistance=1.6];
+  DEMANDER -> RESA [headlabel="1,1", labeldistance=1.6];
+  DISPO -> UTILISER [taillabel="0,1", labeldistance=1.6];
+  UTILISER -> RESA [headlabel="1,1", labeldistance=1.6];
+  UTILISATEUR -> PARTICIPER [taillabel="0,N", labeldistance=1.6];
+  PARTICIPER -> RESA [headlabel="0,N", labeldistance=1.6];
+  RESA -> INCLURE [taillabel="0,N", labeldistance=1.6];
+  INCLURE -> EXTERNE [headlabel="1,1", labeldistance=1.6];
+  RESA -> OUVRIR [taillabel="1,1", labeldistance=1.6];
+  OUVRIR -> CONVERSATION [headlabel="1,1", labeldistance=1.6];
+  CONVERSATION -> CONTENIR [taillabel="0,N", labeldistance=1.6];
+  CONTENIR -> MESSAGE [headlabel="1,1", labeldistance=1.6];
+  UTILISATEUR -> ECRIRE [taillabel="0,N", labeldistance=2.2, constraint=false];
+  ECRIRE -> MESSAGE [headlabel="1,1", labeldistance=2.2, constraint=false];
+  UTILISATEUR -> EMETTRE [taillabel="0,N", labeldistance=1.6];
+  EMETTRE -> SIGNALEMENT [headlabel="1,1", labeldistance=1.6];
+  MODERATEUR -> TRAITER [taillabel="0,N", labeldistance=1.6];
+  TRAITER -> SIGNALEMENT [headlabel="0,1", labeldistance=1.6];
+  MODERATEUR -> VALIDER [taillabel="0,N", labeldistance=1.6];
+  VALIDER -> UTILISATEUR [headlabel="0,1", labeldistance=1.6];
+}

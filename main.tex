@@ -1,0 +1,990 @@
+\documentclass[10pt,a4paper]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{newtxtext,newtxmath}
+\usepackage[french]{babel}
+\usepackage[a4paper,left=1.9cm,right=1.9cm,top=1.8cm,bottom=1.6cm]{geometry}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{colortbl}
+\usepackage{tabularx}
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage{tocloft}
+\usepackage[hidelinks]{hyperref}
+\usepackage{microtype}
+
+\definecolor{headgrey}{gray}{0.85}
+\definecolor{rulegrey}{gray}{0.3}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.5em}
+
+% Titres : centrés, gras, filet dessous (style du premier dépôt)
+\titleformat{\section}[block]
+  {\normalfont\large\bfseries\centering}{\thesection}{0.6em}{}
+  [\vspace{-0.7em}\rule{\textwidth}{1pt}]
+\titleformat{\subsection}[block]
+  {\normalfont\normalsize\bfseries\centering}{\thesubsection}{0.6em}{}
+  [\vspace{-0.7em}\rule{\textwidth}{0.8pt}]
+\titleformat{\subsubsection}[block]
+  {\normalfont\normalsize\bfseries}{\thesubsubsection.}{0.5em}{}
+  [\vspace{-0.8em}\rule{\textwidth}{0.4pt}]
+\titlespacing*{\section}{0pt}{1.6ex plus .2ex}{1ex}
+\titlespacing*{\subsection}{0pt}{1.8ex plus .2ex}{1.1ex}
+\titlespacing*{\subsubsection}{0pt}{1.4ex plus .2ex}{0.8ex}
+
+\renewcommand{\thesection}{\arabic{section}.}
+\renewcommand{\thesubsection}{\arabic{section}.\arabic{subsection}}
+\renewcommand{\thesubsubsection}{\arabic{subsubsection}}
+\setcounter{tocdepth}{2}
+
+\renewcommand{\cftsecleader}{\normalfont\cftdotfill{\cftdotsep}}
+\renewcommand{\cftsubsecleader}{\normalfont\cftdotfill{\cftdotsep}}
+\renewcommand{\cftsecfont}{\bfseries}
+\renewcommand{\cftsecpagefont}{\bfseries}
+\renewcommand{\cftsecnumwidth}{2.2em}
+\renewcommand{\cftsubsecnumwidth}{2.6em}
+\renewcommand{\cftsubsecindent}{2.2em}
+\setlength{\cftbeforetoctitleskip}{0pt}
+\setlength{\cftaftertoctitleskip}{0.8em}
+
+\pagestyle{plain}
+
+% Tableau de spécification d'un cas d'utilisation
+\newcommand{\casTable}[1]{%
+\begingroup
+\normalsize
+\renewcommand{\arraystretch}{1.18}
+\begin{tabularx}{\textwidth}{|>{\bfseries\raggedright\arraybackslash}p{3.4cm}|X|}
+\hline
+\rowcolor{headgrey}\multicolumn{2}{|c|}{\textbf{Sommaire d'identification}}\\
+\hline
+#1
+\end{tabularx}
+\endgroup}
+
+\newcommand{\casTableSmall}[1]{%
+\begingroup
+\small
+\renewcommand{\arraystretch}{1.12}
+\begin{tabularx}{\textwidth}{|>{\bfseries\raggedright\arraybackslash}p{3.4cm}|X|}
+\hline
+\rowcolor{headgrey}\multicolumn{2}{|c|}{\textbf{Sommaire d'identification}}\\
+\hline
+#1
+\end{tabularx}
+\endgroup}
+
+\begin{document}
+
+% ----------------------------------------------------------------------
+% Page de garde
+% ----------------------------------------------------------------------
+\begin{titlepage}
+\centering
+\vspace*{4.2cm}
+
+{\Large\scshape PoolLoc}\\[0.7em]
+{\color{rulegrey}\rule{4cm}{0.6pt}}\\[2.6cm]
+
+{\Huge\bfseries Cahier des charges}\\[0.6cm]
+{\Large Location de piscines entre particuliers}\\[3.4cm]
+
+{\renewcommand{\arraystretch}{1.35}
+\begin{tabular}{l}
+\hline
+\rowcolor{headgrey}\textbf{Projet réalisé en équipe de 3}\\
+\hline
+\end{tabular}}
+
+\vfill
+
+{\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{ll}
+\textbf{Version} & finale\\
+\textbf{Date} & décembre 2026\\
+\end{tabular}}
+
+\vspace{1.2cm}
+\end{titlepage}
+\setcounter{page}{2}
+
+% ----------------------------------------------------------------------
+% Sommaire
+% ----------------------------------------------------------------------
+\newpage
+\thispagestyle{plain}
+\noindent{\large\bfseries SOMMAIRE}\\[-0.1em]
+\rule{\textwidth}{1pt}
+\vspace{0.9em}
+\renewcommand{\contentsname}{}
+\tableofcontents
+
+% ----------------------------------------------------------------------
+\newpage
+\section{PRÉSENTATION DU PROJET}
+
+PoolLoc est une application web qui met en relation des propriétaires de piscines et des
+particuliers qui souhaitent en louer une pour quelques heures dans la journée. Le principe
+est le même que pour la location d'une salle ou d'un terrain de sport : le propriétaire
+renseigne les caractéristiques de sa piscine (adresse, description, conditions d'utilisation,
+nombre maximal de personnes, équipements et créneaux disponibles), le locataire choisit un
+créneau et envoie une demande de réservation.
+
+L'idée part d'un constat simple. En été, les piscines publiques sont souvent saturées alors
+que beaucoup de piscines privées restent inutilisées en semaine, leurs propriétaires
+travaillant ou n'ayant pas envie de se baigner tous les jours. Mettre en location un bassin
+existant ne demande aucune construction nouvelle et permet au propriétaire de couvrir une
+partie des frais d'entretien. Pour le locataire, cela représente une alternative conviviale
+à la piscine municipale, notamment pour un anniversaire ou un après-midi en famille.
+
+L'application couvre l'ensemble du parcours. Toute personne peut consulter la page d'accueil.
+Pour utiliser le service, elle crée un compte en fournissant un pseudonyme, une adresse
+e-mail, un mot de passe et un document d'identité avec photo. Un modérateur vérifie le
+document et que la personne est majeure avant d'activer le compte. Une fois inscrit,
+l'utilisateur s'authentifie, peut compléter son profil (âge, genre, ville, présentation,
+photo), renseigner ses piscines, rechercher une piscine selon un lieu, une date et un
+créneau, envoyer une demande de réservation avec la liste des participants, gérer ses
+réservations et discuter avec l'autre partie par messagerie.
+
+Quatre profils se dégagent. Le visiteur n'a pas de compte : il consulte la page d'accueil et
+peut s'inscrire. Le locataire cherche une piscine et réserve des créneaux. Le propriétaire met
+ses piscines en ligne et répond aux demandes qu'il reçoit. Le modérateur valide les
+inscriptions, traite les signalements de profils et de conversations et peut intervenir en
+cas de problème de réservation. Un même compte peut être à la fois propriétaire et locataire :
+la distinction se fait selon l'action réalisée, pas selon le compte.
+
+Ce document présente l'analyse fonctionnelle : le contexte du système, les cas d'utilisation,
+les états d'une réservation et d'un compte, le dictionnaire des données et les modèles de
+données. Les maquettes décrites sont des propositions d'interface ; elles seront détaillées et
+testées dans une version ultérieure, en même temps que l'architecture technique et le
+planning. Dans la suite, un \emph{créneau} correspond à une demi-journée (matin, midi,
+après-midi ou soir).
+
+% ----------------------------------------------------------------------
+\section{DIAGRAMME DE CONTEXTE STATIQUE}
+
+Le diagramme de contexte situe le système par rapport à son environnement. PoolLoc est au
+centre ; autour de lui figurent les acteurs qui l'utilisent et les services extérieurs qu'il
+sollicite.
+
+\begin{center}
+\includegraphics[width=0.9\textwidth]{img/ctx.pdf}
+\end{center}
+
+Les acteurs principaux sont le visiteur, l'utilisateur (propriétaire ou locataire) et le
+modérateur. Les acteurs secondaires sont les deux services extérieurs : le service d'e-mails,
+qui envoie les confirmations et les décisions d'inscription, et le service de cartographie,
+qui fournit les adresses et les distances utilisées par la recherche.
+
+Les flèches vont dans le sens de la demande : elles partent de celui qui déclenche l'échange
+et pointent vers celui qui le reçoit. Une flèche du visiteur vers PoolLoc signifie que le
+visiteur sollicite l'application ; une flèche de PoolLoc vers le service d'e-mails signifie
+que c'est l'application qui demande l'envoi d'un message. Il n'y a pas de flèche à double
+sens : la réponse d'un service extérieur est la conséquence de la demande déjà représentée.
+
+Les multiplicités indiquent combien d'instances de chaque acteur peuvent être reliées au
+système. Le visiteur et l'utilisateur sont notés \og 0..* \fg{} : l'application doit
+fonctionner même sans aucun compte. Un modérateur est noté \og 1..* \fg{} : il en faut au
+moins un pour valider une inscription. Les deux services extérieurs sont notés \og 1 \fg{}.
+
+Le participant non inscrit n'apparaît pas sur ce diagramme. Ce n'est pas un acteur : rien
+n'est attendu de lui et il n'agit jamais sur le système. Ses informations sont saisies par le
+locataire au moment de la demande ; ce sont donc des données de l'application.
+
+% ----------------------------------------------------------------------
+\section{CAS D'UTILISATION}
+
+\subsection{Diagramme global}
+
+\begin{center}
+\includegraphics[width=0.98\textwidth]{img/uc-global.pdf}
+\end{center}
+
+Le diagramme reprend les acteurs du contexte. Les rôles de locataire et de propriétaire sont
+deux usages du même acteur utilisateur ; les tableaux de spécification précisent le rôle entre
+parenthèses. Les cas \og S'inscrire \fg{} et \og Demander une
+réservation \fg{} incluent les traitements qu'ils déclenchent. \og Réinitialiser le mot de
+passe \fg{} étend \og S'authentifier \fg{}, et \og Annuler une réservation \fg{} étend
+\og Gérer ses réservations \fg{} et \og Traiter une réservation \fg{}. Le cas
+\og Gérer les participants \fg{} couvre l'ajout, la modification et la suppression de
+personnes inscrites ou non, ainsi que l'ajout d'une liste d'amis entière à une réservation.
+\og Consulter les conversations \fg{} donne accès aux messages non lus de la conversation
+associée à une réservation passée, en cours ou future. Les deux services extérieurs
+apparaissent comme acteurs secondaires.
+
+\clearpage
+\subsection{Spécification du cas d'utilisation : S'inscrire}
+
+\subsubsection{Diagramme de cas d'utilisation}
+
+\begin{center}
+\includegraphics[width=0.62\textwidth]{img/uc-inscription.pdf}
+\end{center}
+
+\subsubsection{Détails du cas d'utilisation}
+
+\casTable{%
+Titre & S'inscrire\\
+\hline
+Résumé & Permet à un visiteur de créer un compte avec un pseudonyme, une adresse e-mail, un
+mot de passe et un document d'identité. Le compte est créé avec le statut \og En attente \fg{}
+jusqu'à la validation par un modérateur.\\
+\hline
+Acteurs & Visiteur ; service d'e-mails (secondaire)\\
+\hline
+Auteur & Équipe PoolLoc\\
+\hline
+Date de création & 21/10/2026\\
+\hline
+Dernière mise à jour & 06/12/2026\\
+\hline
+\rowcolor{headgrey}\multicolumn{2}{|c|}{\textbf{Besoins en IHM}}\\
+\hline
+Matériel nécessaire & Écran tactile ou non (téléphone, ordinateur), clavier, appareil photo
+ou scanner pour le document d'identité.\\
+\hline
+Description de l'interface & Formulaire d'inscription (pseudonyme, e-mail, mot de passe et
+confirmation, document d'identité, case \og je suis majeur \fg{}).\\
+\hline
+\rowcolor{headgrey}\multicolumn{2}{|c|}{\textbf{Contraintes non fonctionnelles}}\\
+\hline
+Performance et disponibilité & Envoi du formulaire pris en compte en moins de 3 secondes ;
+disponibilité 24 h sur 24 et 7 jours sur 7.\\
+\hline
+Sécurité et confidentialité & Document d'identité visible uniquement par les modérateurs ;
+mot de passe stocké sous forme chiffrée ; échanges chiffrés (HTTPS).\\
+\hline
+Accessibilité & Interface responsive, contrastes suffisants, navigation possible au clavier.\\
+\hline
+Sauvegarde & Sauvegarde quotidienne des données ; conservation des sauvegardes pendant
+30 jours.\\
+\hline
+\rowcolor{headgrey}\multicolumn{2}{|c|}{\textbf{Contraintes fonctionnelles}}\\
+\hline
+Règles métier & Un pseudonyme et une adresse e-mail ne peuvent être utilisés que par un seul
+compte ; un compte n'est actif qu'après validation par un modérateur.\\
+\hline
+\rowcolor{headgrey}\multicolumn{2}{|c|}{\textbf{Description des scénarios}}\\
+\hline
+Scénario principal & 1. Le visiteur sélectionne \og S'inscrire \fg{}.\newline
+2. Le système affiche le formulaire.\newline
+3. Le visiteur saisit les champs, joint son document d'identité et valide.\newline
+4. Le système contrôle les champs, le format du fichier et l'unicité du pseudonyme et de
+l'e-mail.\newline
+5. Le système crée le compte au statut \og En attente \fg{} et envoie un e-mail de
+confirmation.\newline
+6. Le système affiche le message \og inscription en attente de validation \fg{}.\\
+\hline
+Scénarios alternatifs & \textbf{Données invalides.} 1. Le système affiche les messages
+d'erreur. 2. Le visiteur corrige les champs. 3. Retour à l'étape 4 du scénario principal.\newline
+\textbf{Fichier refusé.} 1. Le système affiche le format attendu. 2. Le visiteur sélectionne
+un autre fichier. 3. Retour à l'étape 4 du scénario principal.\\
+\hline
+}
+
+\clearpage
+\subsubsection{Diagramme de séquence}
+
+\begin{center}
+\includegraphics[width=0.74\textwidth]{img/seq-inscription.pdf}
+\end{center}
+
+\subsubsection{Vue IHM (maquette d'interface)}
+
+\begin{center}
+\includegraphics[width=0.62\textwidth]{img/ihm-inscription.pdf}
+\end{center}
+
+% ----------------------------------------------------------------------
+\clearpage
+\subsection{Spécification du cas d'utilisation : Valider ou refuser une inscription}
+
+\subsubsection{Diagramme de cas d'utilisation}
+
+\begin{center}
+\includegraphics[width=0.62\textwidth]{img/uc-validation.pdf}
+\end{center}
+
+\subsubsection{Détails du cas d'utilisation}
+
+\casTable{%
+Titre & Valider ou refuser une inscription\\
+\hline
+Résumé & Permet à un modérateur de contrôler le document d'identité d'un visiteur inscrit, de
+vérifier que la personne est majeure, puis d'activer le compte ou de le refuser en indiquant
+un motif.\\
+\hline
+Acteurs & Modérateur ; service d'e-mails (secondaire)\\
+\hline
+Auteur & Équipe PoolLoc\\
+\hline
+Date de création & 23/10/2026\\
+\hline
+Dernière mise à jour & 05/12/2026\\
+\hline
+\rowcolor{headgrey}\multicolumn{2}{|c|}{\textbf{Besoins en IHM}}\\
+\hline
+Matériel nécessaire & Écran tactile ou non (téléphone, ordinateur), clavier.\\
+\hline
+Description de l'interface & Liste des inscriptions en attente (pseudonyme, date de la
+demande, accès au document d'identité) avec les boutons \og Valider \fg{} et \og Refuser \fg{},
+le refus ouvrant une zone de motif.\\
+\hline
+\rowcolor{headgrey}\multicolumn{2}{|c|}{\textbf{Contraintes non fonctionnelles}}\\
+\hline
+Performance et disponibilité & Décision enregistrée en moins de 2 secondes ; disponibilité
+24 h sur 24 et 7 jours sur 7.\\
+\hline
+Traçabilité & Chaque décision conserve la date, le modérateur et le motif éventuel.\\
+\hline
+Sécurité et confidentialité & Seuls les modérateurs accèdent aux documents d'identité ;
+chaque consultation est journalisée.\\
+\hline
+\rowcolor{headgrey}\multicolumn{2}{|c|}{\textbf{Contraintes fonctionnelles}}\\
+\hline
+Règles métier & Une décision est définitive : un compte refusé ne peut plus être validé ; un
+compte ne peut être validé que si le document est lisible et la personne majeure.\\
+\hline
+\rowcolor{headgrey}\multicolumn{2}{|c|}{\textbf{Description des scénarios}}\\
+\hline
+Scénario principal & 1. Le modérateur sélectionne une inscription en attente.\newline
+2. Le système affiche le document et les informations du compte.\newline
+3. Le modérateur clique sur \og Valider \fg{}.\newline
+4. Le système passe le compte à \og Actif \fg{}, enregistre la décision et envoie l'e-mail de
+confirmation.\newline
+5. Le système retire la demande de la liste.\\
+\hline
+Scénarios alternatifs & \textbf{Refus.} 1. Le modérateur clique sur \og Refuser \fg{} et saisit
+un motif. 2. Le système passe le compte à \og Refusé \fg{}, enregistre la décision et envoie
+l'e-mail avec le motif. 3. Le système retire la demande de la liste.\newline
+\textbf{Document illisible ou incomplet.} Même déroulement que le refus, avec le motif
+\og document illisible \fg{}.\newline
+\textbf{Personne mineure.} Même déroulement que le refus, avec le motif
+\og personne mineure \fg{}.\\
+\hline
+}
+
+\clearpage
+\subsubsection{Diagramme de séquence}
+
+\begin{center}
+\includegraphics[width=0.8\textwidth]{img/seq-validation.pdf}
+\end{center}
+
+\subsubsection{Vue IHM (maquette d'interface)}
+
+\begin{center}
+\includegraphics[width=0.72\textwidth]{img/ihm-moderation.pdf}
+\end{center}
+
+% ----------------------------------------------------------------------
+\clearpage
+\subsection{Spécification du cas d'utilisation : Demander une réservation}
+
+\subsubsection{Diagramme de cas d'utilisation}
+
+\begin{center}
+\includegraphics[width=0.52\textwidth]{img/uc-reservation.pdf}
+\end{center}
+
+\subsubsection{Détails du cas d'utilisation}
+
+\casTable{%
+Titre & Demander une réservation\\
+\hline
+Résumé & Permet à un utilisateur locataire de chercher une piscine proche d'un lieu et
+disponible à une date et un créneau, puis d'envoyer une demande de réservation avec la liste
+des participants.\\
+\hline
+Acteurs & Utilisateur (locataire) ; service de cartographie (secondaire)\\
+\hline
+Auteur & Équipe PoolLoc\\
+\hline
+Date de création & 22/10/2026\\
+\hline
+Dernière mise à jour & 07/12/2026\\
+\hline
+\rowcolor{headgrey}\multicolumn{2}{|c|}{\textbf{Besoins en IHM}}\\
+\hline
+Matériel nécessaire & Écran tactile ou non (téléphone, ordinateur), clavier.\\
+\hline
+Description de l'interface & Formulaire de recherche (lieu, date, créneau) avec la liste des
+résultats, puis formulaire de réservation (date, créneau, participants inscrits ou non
+inscrits avec nom, prénom, date de naissance, téléphone et e-mail).\\
+\hline
+\rowcolor{headgrey}\multicolumn{2}{|c|}{\textbf{Contraintes non fonctionnelles}}\\
+\hline
+Performance et disponibilité & Recherche et enregistrement de la demande en moins de
+2 secondes ; disponibilité 24 h sur 24 et 7 jours sur 7.\\
+\hline
+Confidentialité & Les informations des participants non inscrits ne sont visibles que par le
+demandeur et le propriétaire de la piscine.\\
+\hline
+Accessibilité & Interface responsive, contrastes suffisants, navigation possible au clavier.\\
+\hline
+\rowcolor{headgrey}\multicolumn{2}{|c|}{\textbf{Contraintes fonctionnelles}}\\
+\hline
+Règles métier & Un créneau ne peut être réservé que par une seule réservation acceptée ; tous
+les participants, inscrits ou non, doivent être majeurs ; la capacité maximale de la piscine
+ne peut pas être dépassée.\\
+\hline
+\rowcolor{headgrey}\multicolumn{2}{|c|}{\textbf{Description des scénarios}}\\
+\hline
+Scénario principal & 1. L'utilisateur saisit un lieu, une date et un créneau.\newline
+2. Le système affiche les piscines proches et disponibles.\newline
+3. L'utilisateur sélectionne une piscine et clique sur \og Demander une réservation \fg{}.\newline
+4. Le système affiche le formulaire de participants.\newline
+5. L'utilisateur ajoute les participants et valide.\newline
+6. Le système vérifie la disponibilité, la capacité et l'âge des participants.\newline
+7. Le système enregistre la demande au statut \og En attente \fg{}, ouvre une conversation, y
+ajoute les participants inscrits et notifie le propriétaire.\\
+\hline
+Scénarios alternatifs & \textbf{Aucun résultat.} 1. Le système affiche \og aucune piscine
+disponible \fg{}. 2. L'utilisateur modifie les critères. 3. Retour à l'étape 1.\newline
+\textbf{Créneau devenu indisponible.} 1. Le système affiche un message et rafraîchit les
+résultats. 2. L'utilisateur choisit une autre piscine. 3. Retour à l'étape 3.\newline
+\textbf{Capacité dépassée.} 1. Le système affiche la capacité maximale. 2. L'utilisateur
+retire des participants. 3. Retour à l'étape 5.\newline
+\textbf{Participant mineur.} 1. Le système refuse l'ajout et affiche un message. 2.
+L'utilisateur retire le participant. 3. Retour à l'étape 5.\\
+\hline
+}
+
+\clearpage
+\subsubsection{Diagramme de séquence}
+
+\begin{center}
+\includegraphics[width=0.82\textwidth]{img/seq-reservation.pdf}
+\end{center}
+
+\subsubsection{Vue IHM (maquette d'interface)}
+
+\begin{center}
+\includegraphics[width=0.9\textwidth]{img/ihm-demande.png}
+\end{center}
+
+% ----------------------------------------------------------------------
+\clearpage
+\subsection{Spécification du cas d'utilisation : Traiter une réservation}
+
+\subsubsection{Diagramme de cas d'utilisation}
+
+\begin{center}
+\includegraphics[width=0.64\textwidth]{img/uc-traitement.pdf}
+\end{center}
+
+\subsubsection{Détails du cas d'utilisation}
+
+\casTable{%
+Titre & Traiter une réservation (accepter, refuser, annuler)\\
+\hline
+Résumé & Permet au propriétaire d'accepter ou de refuser une demande de réservation, et
+d'annuler une réservation acceptée si les délais le permettent.\\
+\hline
+Acteurs & Utilisateur (propriétaire)\\
+\hline
+Auteur & Équipe PoolLoc\\
+\hline
+Date de création & 24/10/2026\\
+\hline
+Dernière mise à jour & 06/12/2026\\
+\hline
+\rowcolor{headgrey}\multicolumn{2}{|c|}{\textbf{Besoins en IHM}}\\
+\hline
+Matériel nécessaire & Écran tactile ou non (téléphone, ordinateur), clavier.\\
+\hline
+Description de l'interface & Page \og Mes réservations \fg{} : liste des réservations (date,
+créneau, demandeur, statut) avec un lien vers le profil de la piscine et les boutons Accepter,
+Refuser et Annuler ; confirmation avec motif facultatif.\\
+\hline
+\rowcolor{headgrey}\multicolumn{2}{|c|}{\textbf{Contraintes non fonctionnelles}}\\
+\hline
+Performance et disponibilité & Action prise en compte en moins de 2 secondes ; disponibilité
+24 h sur 24 et 7 jours sur 7.\\
+\hline
+Fiabilité & Les délais d'annulation sont vérifiés côté serveur ; les notifications sont
+envoyées dans la conversation associée.\\
+\hline
+\rowcolor{headgrey}\multicolumn{2}{|c|}{\textbf{Contraintes fonctionnelles}}\\
+\hline
+Règles métier & Un créneau ne peut pas être accepté deux fois ; l'annulation d'une réservation
+acceptée est possible jusqu'à 2 jours avant le début, ou jusqu'à 2 jours après une modification
+de la liste des participants ; la liste des participants peut être modifiée jusqu'à la
+confirmation, puis jusqu'à 2 jours avant la réservation.\\
+\hline
+\rowcolor{headgrey}\multicolumn{2}{|c|}{\textbf{Description des scénarios}}\\
+\hline
+Scénario principal & 1. Le propriétaire ouvre \og Mes réservations \fg{}.\newline
+2. Le système affiche les réservations de ses piscines.\newline
+3. Le propriétaire sélectionne une demande \og En attente \fg{}.\newline
+4. Le système affiche la demande et les boutons Accepter / Refuser.\newline
+5. Le propriétaire clique sur \og Accepter \fg{}.\newline
+6. Le système enregistre l'acceptation, bloque le créneau et envoie une notification.\\
+\hline
+Scénarios alternatifs & \textbf{Refus.} 1. Le propriétaire clique sur \og Refuser \fg{} et saisit
+un motif facultatif. 2. Le système enregistre le refus et notifie le locataire.\newline
+\textbf{Annulation.} 1. Le propriétaire clique sur \og Annuler \fg{} pour une réservation
+acceptée. 2. Le système vérifie le délai. 3. Si le délai est respecté, il enregistre
+l'annulation, libère le créneau et notifie les participants. 4. Sinon, il affiche
+\og annulation impossible \fg{}.\\
+\hline
+}
+
+\clearpage
+\subsubsection{Diagramme d'activité}
+
+\begin{center}
+\includegraphics[width=0.86\textwidth]{img/act-traitement.pdf}
+\end{center}
+
+\subsubsection{Vue IHM (maquette d'interface)}
+
+\begin{center}
+\includegraphics[width=0.68\textwidth]{img/ihm-reservations.pdf}
+\end{center}
+
+% ----------------------------------------------------------------------
+\clearpage
+\subsection{Spécification du cas d'utilisation : Traiter les signalements}
+
+\subsubsection{Diagramme de cas d'utilisation}
+
+\begin{center}
+\includegraphics[width=0.56\textwidth]{img/uc-signalements.pdf}
+\end{center}
+
+\subsubsection{Détails du cas d'utilisation}
+
+\casTable{%
+Titre & Traiter les signalements\\
+\hline
+Résumé & Permet au modérateur de consulter les profils et conversations signalés, de décider
+de bloquer ou non la personne concernée et de transmettre une raison.\\
+\hline
+Acteurs & Modérateur\\
+\hline
+Auteur & Équipe PoolLoc\\
+\hline
+Date de création & 26/10/2026\\
+\hline
+Dernière mise à jour & 07/12/2026\\
+\hline
+\rowcolor{headgrey}\multicolumn{2}{|c|}{\textbf{Besoins en IHM}}\\
+\hline
+Matériel nécessaire & Écran tactile ou non (téléphone, ordinateur), clavier.\\
+\hline
+Description de l'interface & Liste des signalements (cible, motif, date) avec l'accès au
+contenu signalé et les boutons \og Bloquer \fg{} et \og Ne pas bloquer \fg{} ; zone de motif
+obligatoire.\\
+\hline
+\rowcolor{headgrey}\multicolumn{2}{|c|}{\textbf{Contraintes non fonctionnelles}}\\
+\hline
+Performance et disponibilité & Décision enregistrée en moins de 2 secondes ; disponibilité
+24 h sur 24 et 7 jours sur 7.\\
+\hline
+Traçabilité & Chaque décision conserve la date, le modérateur, le signalement et la raison.\\
+\hline
+Sécurité et confidentialité & Seuls les modérateurs accèdent aux signalements et aux contenus
+signalés.\\
+\hline
+\rowcolor{headgrey}\multicolumn{2}{|c|}{\textbf{Contraintes fonctionnelles}}\\
+\hline
+Règles métier & Un signalement est traité une seule fois ; la décision est définitive ; une
+raison est obligatoire pour le blocage comme pour le non-blocage.\\
+\hline
+\rowcolor{headgrey}\multicolumn{2}{|c|}{\textbf{Description des scénarios}}\\
+\hline
+Scénario principal & 1. Le modérateur ouvre la liste des signalements.\newline
+2. Le système affiche les signalements (cible, motif, date).\newline
+3. Le modérateur sélectionne un signalement et clique sur \og Bloquer \fg{}.\newline
+4. Le système demande la raison, passe le compte à \og Bloqué \fg{}, enregistre la décision et
+notifie la personne bloquée.\newline
+5. Le système retire le signalement de la liste.\\
+\hline
+Scénarios alternatifs & \textbf{Non-blocage.} 1. Le modérateur clique sur
+\og Ne pas bloquer \fg{}. 2. Le système demande la raison. 3. Le système enregistre la décision
+et notifie la personne qui a signalé. 4. Le système retire le signalement.\newline
+\textbf{Contenu déjà supprimé.} 1. Le système affiche un message. 2. Le modérateur saisit la
+raison et classe le signalement sans blocage. 3. Retour à l'étape 5 du scénario principal.\\
+\hline
+}
+
+Le cas \og Traiter un problème de réservation \fg{} reste distinct : il concerne une
+réservation et non un profil ou une conversation.
+
+\subsubsection{Vue IHM (maquette d'interface)}
+
+\begin{center}
+\includegraphics[width=0.7\textwidth]{img/ihm-signalements.pdf}
+\end{center}
+
+% ----------------------------------------------------------------------
+\subsection{Spécification du cas d'utilisation : Gérer les participants}
+
+\subsubsection{Diagramme de cas d'utilisation}
+
+\begin{center}
+\includegraphics[width=0.62\textwidth]{img/uc-participants.pdf}
+\end{center}
+
+\subsubsection{Détails du cas d'utilisation}
+
+\casTable{%
+Titre & Gérer les participants\\
+\hline
+Résumé & Permet à l'utilisateur de composer la liste des personnes qui profiteront de la
+réservation : personnes inscrites, personnes non inscrites et listes d'amis.\\
+\hline
+Acteurs & Utilisateur (locataire)\\
+\hline
+Auteur & Équipe PoolLoc\\
+\hline
+Date de création & 27/10/2026\\
+\hline
+Dernière mise à jour & 05/12/2026\\
+\hline
+\rowcolor{headgrey}\multicolumn{2}{|c|}{\textbf{Besoins en IHM}}\\
+\hline
+Matériel nécessaire & Écran tactile ou non (téléphone, ordinateur), clavier.\\
+\hline
+Description de l'interface & Section « Participants » du formulaire de réservation : ajout
+d'un utilisateur inscrit par recherche, ajout d'une personne non inscrite (nom, prénom, date
+de naissance, téléphone, e-mail), ajout d'une liste d'amis, bouton « Supprimer ».\\
+\hline
+\rowcolor{headgrey}\multicolumn{2}{|c|}{\textbf{Contraintes non fonctionnelles}}\\
+\hline
+Performance et disponibilité & Ajout ou suppression pris en compte en moins de 2 secondes ;
+disponibilité 24 h sur 24 et 7 jours sur 7.\\
+\hline
+Confidentialité & Les informations des personnes non inscrites ne sont visibles que par le
+demandeur et le propriétaire.\\
+\hline
+Accessibilité & Interface responsive, contrastes suffisants, navigation possible au clavier.\\
+\hline
+\rowcolor{headgrey}\multicolumn{2}{|c|}{\textbf{Contraintes fonctionnelles}}\\
+\hline
+Règles métier & Toutes les personnes ajoutées doivent être majeures ; la capacité maximale de
+la piscine ne peut pas être dépassée ; la liste peut être modifiée jusqu'à la confirmation,
+puis jusqu'à 2 jours avant la réservation ; toute modification notifie le propriétaire.\\
+\hline
+\rowcolor{headgrey}\multicolumn{2}{|c|}{\textbf{Description des scénarios}}\\
+\hline
+Scénario principal & 1. L'utilisateur ouvre la section « Participants » d'une réservation.\newline
+2. Le système affiche la liste et les boutons d'ajout.\newline
+3. L'utilisateur recherche un utilisateur inscrit et le sélectionne.\newline
+4. Le système vérifie l'âge et la capacité, ajoute le participant et l'informe.\newline
+5. Le système enregistre la date de modification et notifie le propriétaire si la réservation
+est confirmée.\\
+\hline
+Scénarios alternatifs & \textbf{Personne non inscrite.} 1. L'utilisateur ouvre le formulaire
+« Non inscrit ». 2. Il saisit nom, prénom, date de naissance, téléphone et e-mail. 3. Le
+système vérifie la majorité et la capacité, puis ajoute la personne.\newline
+\textbf{Liste d'amis.} 1. L'utilisateur choisit une liste. 2. Le système ajoute ses membres
+inscrits et vérifie la capacité. 3. Il enregistre la modification.\newline
+\textbf{Suppression.} 1. L'utilisateur sélectionne une personne et clique sur
+« Supprimer ». 2. Le système la retire, enregistre la modification et notifie le
+propriétaire.\newline
+\textbf{Refus.} 1. Le système détecte une personne mineure ou une capacité dépassée. 2. Il
+refuse l'ajout et affiche la raison. 3. L'utilisateur corrige la liste.\newline
+\textbf{Hors délai.} 1. La réservation est confirmée depuis plus de 2 jours avant la date. 2.
+Le système désactive l'ajout et la suppression.\\
+\hline
+}
+
+\subsubsection{Vue IHM (maquette d'interface)}
+
+\begin{center}
+\includegraphics[width=0.7\textwidth]{img/ihm-participants.png}
+\end{center}
+
+% ----------------------------------------------------------------------
+\clearpage
+\subsection{Spécification du cas d'utilisation : Consulter les conversations}
+
+\subsubsection{Diagramme de cas d'utilisation}
+
+\begin{center}
+\includegraphics[width=0.5\textwidth]{img/uc-conversations.pdf}
+\end{center}
+
+\subsubsection{Détails du cas d'utilisation}
+
+\casTableSmall{%
+Titre & Consulter les conversations\\
+\hline
+Résumé & Permet à l'utilisateur de retrouver les conversations liées à ses réservations, de
+lire les messages non lus, d'envoyer des messages, de bloquer une conversation ou de la
+signaler.\\
+\hline
+Acteurs & Utilisateur\\
+\hline
+Auteur & Équipe PoolLoc\\
+\hline
+Date de création & 29/10/2026\\
+\hline
+Dernière mise à jour & 07/12/2026\\
+\hline
+\rowcolor{headgrey}\multicolumn{2}{|c|}{\textbf{Besoins en IHM}}\\
+\hline
+Matériel nécessaire & Écran tactile ou non (téléphone, ordinateur), clavier.\\
+\hline
+Description de l'interface & Liste des conversations (piscine, date, dernier message,
+indicateur de messages non lus), panneau de messages, champ d'envoi et boutons « Bloquer » et
+« Signaler ».\\
+\hline
+\rowcolor{headgrey}\multicolumn{2}{|c|}{\textbf{Contraintes non fonctionnelles}}\\
+\hline
+Performance et disponibilité & Affichage et envoi pris en compte en moins de 2 secondes ;
+disponibilité 24 h sur 24 et 7 jours sur 7.\\
+\hline
+Confidentialité & Seuls les participants de la réservation accèdent à la conversation.\\
+\hline
+Conservation & Les messages restent accessibles pendant toute la durée de la réservation et
+les six mois suivants.\\
+\hline
+\rowcolor{headgrey}\multicolumn{2}{|c|}{\textbf{Contraintes fonctionnelles}}\\
+\hline
+Règles métier & Une conversation est créée uniquement par une demande de réservation ; les
+participants inscrits y sont ajoutés automatiquement ; un blocage est propre à chaque
+utilisateur et ne supprime pas la conversation pour les autres ; un message lu est marqué
+comme lu pour son destinataire.\\
+\hline
+\rowcolor{headgrey}\multicolumn{2}{|c|}{\textbf{Description des scénarios}}\\
+\hline
+Scénario principal & 1. L'utilisateur ouvre la liste des conversations.\newline
+2. Le système affiche les conversations et les messages non lus.\newline
+3. L'utilisateur ouvre une conversation.\newline
+4. Le système affiche les messages et marque ceux qui viennent d'être lus.\newline
+5. L'utilisateur écrit un message et clique sur « Envoyer ».\newline
+6. Le système enregistre le message et notifie les autres participants.\\
+\hline
+Scénarios alternatifs & \textbf{Bloquer.} 1. L'utilisateur clique sur « Bloquer ». 2. Le
+système enregistre le blocage pour cet utilisateur. 3. Il ne reçoit plus les nouveaux messages ;
+les autres participants continuent à les recevoir.\newline
+\textbf{Signaler.} 1. L'utilisateur clique sur « Signaler ». 2. Il saisit un motif. 3. Le
+système crée un signalement pour le modérateur.\newline
+\textbf{Message non lu.} 1. L'utilisateur ouvre une conversation. 2. Le système marque les
+messages comme lus et met à jour la liste.\\
+\hline
+}
+
+\subsubsection{Vue IHM (maquette d'interface)}
+
+\begin{center}
+\includegraphics[width=0.72\textwidth]{img/ihm-conversations.pdf}
+\end{center}
+
+% ----------------------------------------------------------------------
+\subsection{Fiches des autres cas}
+
+Les fiches ci-dessous complètent les sept cas détaillés. Elles reprennent les mêmes rubriques du plan : identification, besoins en IHM, contraintes et scénarios.
+
+\input{autres_cas}
+
+% ----------------------------------------------------------------------
+\clearpage
+\section{DIAGRAMMES D'ÉTAT}
+
+\subsection{État d'une réservation}
+
+\begin{center}
+\includegraphics[width=0.7\textwidth]{img/etat.pdf}
+\end{center}
+
+Une demande reste à l'état \og Demandée \fg{} tant que le propriétaire n'a pas répondu. Sans
+réponse avant le début du créneau, elle expire sans bloquer le créneau. Le locataire
+peut annuler une demande non encore acceptée ; une réservation acceptée peut être annulée par
+l'un ou l'autre jusqu'à 2 jours avant son début. Toute modification de la liste des
+participants notifie le propriétaire, qui peut alors annuler jusqu'à 2 jours après ce
+changement. Après acceptation, la réservation devient \og Terminée \fg{} une fois la plage
+horaire passée.
+
+\subsection{État d'un compte utilisateur}
+
+\begin{center}
+\includegraphics[width=0.5\textwidth]{img/etat-compte.pdf}
+\end{center}
+
+Un compte créé par le formulaire d'inscription reste \og En attente \fg{} jusqu'à la décision
+du modérateur. Il devient \og Actif \fg{} si le document est conforme et la personne majeure,
+ou \og Refusé \fg{} dans le cas contraire. Un compte actif peut être \og Bloqué \fg{} après le
+traitement d'un signalement.
+
+% ----------------------------------------------------------------------
+\clearpage
+\section{MODÈLE DE DONNÉES}
+
+Le modèle comprend le dictionnaire, le diagramme de classes et le schéma entité-association.
+Une réservation ouvre une conversation unique ; les participants inscrits à la réservation
+sont donc aussi participants à cette conversation.
+
+\subsection{Dictionnaire des données}
+
+\begin{center}
+\scriptsize
+\renewcommand{\arraystretch}{1.0}
+\begin{tabularx}{\textwidth}{|>{\bfseries}p{2.7cm}|p{3.3cm}|p{2.4cm}|X|}
+\hline
+\rowcolor{headgrey}\textbf{Entité} & \textbf{Attribut} & \textbf{Type} & \textbf{Description}\\
+\hline
+Utilisateur & pseudonyme (clé) & chaîne & Identifiant de connexion, unique.\\
+\hline
+ & email & chaîne & Adresse e-mail, unique.\\
+\hline
+ & motDePasse & chaîne & Mot de passe chiffré.\\
+\hline
+ & statut & énumération & En attente, Actif, Refusé ou Bloqué.\\
+\hline
+ & dateInscription & date & Date de création du compte.\\
+\hline
+DocumentIdentite & numero (clé) & entier & Identifiant du document.\\
+\hline
+ & fichier & chaîne & Fichier transmis.\\
+\hline
+ & dateDepot & date & Date de dépôt.\\
+\hline
+Profil & idProfil (clé) & entier & Identifiant du profil.\\
+\hline
+ & age & entier & Âge déclaré.\\
+\hline
+ & genre & chaîne & Genre déclaré.\\
+\hline
+ & ville & chaîne & Ville de résidence.\\
+\hline
+ & presentation & texte & Texte de présentation.\\
+\hline
+ & photo & chaîne & Photo de profil.\\
+\hline
+ListeAmis & numero (clé) & entier & Identifiant de la liste.\\
+\hline
+ & nom & chaîne & Nom donné à la liste.\\
+\hline
+ & description & texte & Description de la liste.\\
+\hline
+Piscine & numero (clé) & entier & Identifiant de la piscine.\\
+\hline
+ & adresse & chaîne & Adresse de la piscine.\\
+\hline
+ & description & texte & Description de la piscine.\\
+\hline
+ & conditions & texte & Conditions d'utilisation.\\
+\hline
+ & capaciteMax & entier & Nombre maximal de personnes.\\
+\hline
+ & equipements & chaîne & Équipements disponibles.\\
+\hline
+ & photo & chaîne & Photo de la piscine.\\
+\hline
+Disponibilite & idDispo (clé) & entier & Identifiant du créneau.\\
+\hline
+ & date & date & Date du créneau.\\
+\hline
+ & creneau & énumération & Matin, midi, après-midi ou soir.\\
+\hline
+Reservation & numero (clé) & entier & Identifiant de la réservation.\\
+\hline
+ & date & date & Date de la réservation.\\
+\hline
+ & statut & énumération & En attente, Acceptée, Refusée, Annulée, Terminée ou Expirée.\\
+\hline
+ & nbPersonnes & entier & Nombre de participants.\\
+\hline
+ & dateModifParticipants & date & Date de la dernière modification des participants.\\
+\hline
+ParticipantExterne & idParticipant (clé) & entier & Identifiant du participant.\\
+\hline
+ & nom & chaîne & Nom.\\
+\hline
+ & prenom & chaîne & Prénom.\\
+\hline
+ & dateNaissance & date & Date de naissance.\\
+\hline
+ & telephone & chaîne & Numéro de téléphone.\\
+\hline
+ & email & chaîne & Adresse e-mail.\\
+\hline
+Conversation & numero (clé) & entier & Identifiant de la conversation.\\
+\hline
+ & dateCreation & date & Date d'ouverture.\\
+\hline
+Message & numero (clé) & entier & Identifiant du message.\\
+\hline
+ & contenu & texte & Contenu du message.\\
+\hline
+ & date & date & Date d'envoi.\\
+\hline
+Blocage & idBlocage (clé) & entier & Identifiant du blocage d'une conversation par un utilisateur.\\
+\hline
+ & dateBlocage & date & Date du blocage.\\
+\hline
+Lecture & idLecture (clé) & entier & Identifiant de la lecture d'un message par un utilisateur.\\
+\hline
+ & dateLecture & date & Date de lecture.\\
+\hline
+Signalement & numero (clé) & entier & Identifiant du signalement.\\
+\hline
+ & cible & chaîne & Profil, conversation ou réservation visée.\\
+\hline
+ & motif & texte & Motif du signalement.\\
+\hline
+ & statut & énumération & En attente ou Traité.\\
+\hline
+ & decision & énumération & Bloquer ou Ne pas bloquer.\\
+\hline
+ & raison & texte & Raison transmise à la personne concernée.\\
+\hline
+ & dateDecision & date & Date de la décision.\\
+\hline
+ & date & date & Date du signalement.\\
+\hline
+Moderateur & identifiant (clé) & chaîne & Identifiant de connexion.\\
+\hline
+ & email & chaîne & Adresse e-mail.\\
+\hline
+ & nom & chaîne & Nom du modérateur.\\
+\hline
+\end{tabularx}
+\end{center}
+
+\subsection{Diagramme de classes}
+
+Le diagramme est présenté en trois vues complémentaires. L'utilisateur est le pivot entre les
+vues ; ses associations sont réparties selon le domaine concerné.
+
+\subsubsection{Compte et piscines}
+
+\begin{center}
+\includegraphics[width=0.95\textwidth]{img/classe-compte.pdf}
+\end{center}
+
+\subsubsection{Réservations et messagerie}
+
+\begin{center}
+\includegraphics[width=0.95\textwidth]{img/classe-reservation.pdf}
+\end{center}
+
+\subsubsection{Modération}
+
+\begin{center}
+\includegraphics[width=0.7\textwidth]{img/classe-moderation.pdf}
+\end{center}
+
+\clearpage
+\subsection{Schéma entité-association}
+
+Le schéma reprend la notation du cours : entités représentées par des rectangles avec leurs
+attributs et l'identifiant souligné, associations représentées par des losanges, cardinalités
+(min,max) placées près de chaque entité. Les attributs secondaires sont détaillés dans le
+dictionnaire. Le blocage d'une conversation et la lecture d'un message sont propres à chaque
+utilisateur ; ils sont modélisés par les classes d'association Blocage et Lecture
+(section 5.2). Il ne comporte ni héritage ni composition, qui appartiennent au diagramme de
+classes.
+
+\begin{center}
+\includegraphics[width=\textwidth]{img/ea.pdf}
+\end{center}
+
+\end{document}

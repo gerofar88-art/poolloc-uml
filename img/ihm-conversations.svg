@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1252" height="877" viewBox="0 0 1252 877">
+  <rect width="1252" height="877" fill="#f5f7f8"/>
+  <text x="28" y="58" font-family="DejaVu Sans" font-size="28" font-weight="700" fill="#0b6b74">PoolLoc</text>
+  <text x="950" y="58" font-family="DejaVu Sans" font-size="17" fill="#555">Mes réservations</text>
+  <text x="1110" y="58" font-family="DejaVu Sans" font-size="17" fill="#555">Déconnexion</text>
+  <line x1="0" y1="82" x2="1252" y2="82" stroke="#dfe3e6" stroke-width="2"/>
+
+  <text x="28" y="140" font-family="DejaVu Sans" font-size="28" font-weight="700" fill="#222">Conversations</text>
+  <text x="28" y="172" font-family="DejaVu Sans" font-size="17" fill="#666">3 conversations</text>
+
+  <rect x="28" y="200" width="720" height="640" rx="6" fill="#ffffff" stroke="#dfe3e6" stroke-width="2"/>
+  <rect x="28" y="200" width="720" height="96" fill="#e8f1f3"/>
+  <text x="48" y="232" font-family="DejaVu Sans" font-size="19" font-weight="600" fill="#222">Les Tilleuls — samedi 6 juin</text>
+  <text x="48" y="258" font-family="DejaVu Sans" font-size="15" fill="#555">Dernier message : « Parfait, à samedi ! »</text>
+  <text x="672" y="238" font-family="DejaVu Sans" font-size="14" fill="#0b6b74" text-anchor="middle">2 non lus</text>
+
+  <rect x="28" y="300" width="720" height="96" fill="#ffffff"/>
+  <text x="48" y="332" font-family="DejaVu Sans" font-size="19" font-weight="600" fill="#222">Le Clos Fleuri — dimanche 7 juin</text>
+  <text x="48" y="358" font-family="DejaVu Sans" font-size="15" fill="#555">Dernier message : « Le portail sera ouvert. »</text>
+
+  <rect x="28" y="400" width="720" height="96" fill="#ffffff"/>
+  <text x="48" y="432" font-family="DejaVu Sans" font-size="19" font-weight="600" fill="#222">Bassin des Halles — jeudi 11 juin</text>
+  <text x="48" y="458" font-family="DejaVu Sans" font-size="15" fill="#555">Dernier message : « Merci pour votre réponse. »</text>
+
+  <rect x="780" y="200" width="444" height="640" rx="6" fill="#ffffff" stroke="#dfe3e6" stroke-width="2"/>
+  <text x="802" y="236" font-family="DejaVu Sans" font-size="20" font-weight="700" fill="#222">Les Tilleuls</text>
+  <text x="802" y="260" font-family="DejaVu Sans" font-size="15" fill="#666">Réservation du samedi 6 juin · matin</text>
+  <line x1="802" y1="276" x2="1202" y2="276" stroke="#e5e7eb" stroke-width="2"/>
+
+  <rect x="802" y="296" width="330" height="54" rx="8" fill="#eef2f3"/>
+  <text x="816" y="318" font-family="DejaVu Sans" font-size="14" fill="#444">Bonjour, la piscine est-elle chauffée ?</text>
+  <text x="816" y="338" font-family="DejaVu Sans" font-size="12" fill="#888">Safia · 10 h 12</text>
+
+  <rect x="872" y="368" width="330" height="54" rx="8" fill="#dff0f2"/>
+  <text x="886" y="390" font-family="DejaVu Sans" font-size="14" fill="#222">Oui, elle est à 28 °C.</text>
+  <text x="886" y="410" font-family="DejaVu Sans" font-size="12" fill="#666">Vous · 10 h 15</text>
+
+  <rect x="802" y="440" width="330" height="54" rx="8" fill="#eef2f3"/>
+  <text x="816" y="462" font-family="DejaVu Sans" font-size="14" fill="#444">Parfait, à samedi !</text>
+  <text x="816" y="482" font-family="DejaVu Sans" font-size="12" fill="#888">Safia · 10 h 18</text>
+
+  <rect x="802" y="560" width="400" height="44" rx="4" fill="#fbfcfc" stroke="#cfd6da" stroke-width="2"/>
+  <text x="816" y="587" font-family="DejaVu Sans" font-size="15" fill="#999">Écrire un message…</text>
+  <rect x="802" y="620" width="120" height="42" rx="4" fill="#0b6b74"/>
+  <text x="862" y="647" font-family="DejaVu Sans" font-size="15" fill="#ffffff" text-anchor="middle">Envoyer</text>
+
+  <rect x="940" y="620" width="120" height="42" rx="4" fill="#ffffff" stroke="#0b6b74" stroke-width="2"/>
+  <text x="1000" y="647" font-family="DejaVu Sans" font-size="15" fill="#0b6b74" text-anchor="middle">Bloquer</text>
+  <rect x="1072" y="620" width="130" height="42" rx="4" fill="#ffffff" stroke="#c0392b" stroke-width="2"/>
+  <text x="1137" y="647" font-family="DejaVu Sans" font-size="15" fill="#c0392b" text-anchor="middle">Signaler</text>
+
+  <text x="802" y="710" font-family="DejaVu Sans" font-size="14" fill="#777">Une conversation est ouverte par une réservation.</text>
+  <text x="802" y="732" font-family="DejaVu Sans" font-size="14" fill="#777">Les participants inscrits y sont ajoutés automatiquement.</text>
+</svg>
